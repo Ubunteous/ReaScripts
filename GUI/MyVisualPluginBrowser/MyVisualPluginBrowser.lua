@@ -40,13 +40,8 @@ end
 -- CONTEXT
 ------------------------------------------------------------
 
-local ctx = reaper.ImGui_CreateContext("My Visual Plugin Browser")
-
-------------------------------------------------------------
--- SETTINGS
-------------------------------------------------------------
-
-local SCRIPT_NAME = "My Visual Plugin Browser"
+local ctx = reaper.ImGui_CreateContext("Plugin Browser")
+local SCRIPT_NAME = "Plugin Browser"
 
 ------------------------------------------------------------
 -- THUMBNAIL DIRECTORY
