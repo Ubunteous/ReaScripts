@@ -1056,17 +1056,13 @@ local function RunScanner()
 	   end
 	end
 
-    local thumbnail =
-        GetThumbnailPath(
-            plugin_name
-        )
+    local thumbnail = GetThumbnailPath(plugin_name)
 
+	--------------------------------------------------------
+	-- SKIP EXISTING THUMBNAIL
+	--------------------------------------------------------
 
-    --------------------------------------------------------
-    -- SKIP EXISTING THUMBNAIL
-    --------------------------------------------------------
-
-    if scan_stage == "load"
+	if scan_stage == "load"
        and FileExists(thumbnail)
     then
 
@@ -1327,34 +1323,13 @@ local function AddPlugin(name)
         return
     end
 
-
-    local track =
-        reaper.GetSelectedTrack(
-            0,
-            0
-        )
-
-
-    if not track then
-
-        reaper.ShowMessageBox(
-            "Select a track first.",
-            SCRIPT_NAME,
-            0
-        )
-
-        return
-
+    local track = reaper.GetSelectedTrack(0, 0)
+	if not track then
+	   reaper.ShowMessageBox("Select a track first.", SCRIPT_NAME, 0)
+	   return
     end
 
-
-    reaper.TrackFX_AddByName(
-        track,
-        name,
-        false,
-        -1
-    )
-
+    reaper.TrackFX_AddByName(track, name, false, -1)
 end
 
 
@@ -1369,46 +1344,28 @@ local function GetImage(name)
     --------------------------------------------------------
 
     if image_cache[name] ~= nil then
-
-        if image_cache[name] == false then
+	   if image_cache[name] == false then
             return nil
         end
-
-        return image_cache[name]
-
+	   return image_cache[name]
     end
-
 
     --------------------------------------------------------
     -- File
     --------------------------------------------------------
 
-    local path =
-        GetThumbnailPath(
-            name
-        )
-
-
-    if not FileExists(path) then
-
-        image_cache[name] =
-            false
-
-        return nil
-
+	-- called on initial gui load
+    local path = GetThumbnailPath(name)
+	if not FileExists(path) then
+	   image_cache[name] = false
+	   return nil
     end
-
 
     --------------------------------------------------------
     -- Create image
     --------------------------------------------------------
 
-    local img =
-        reaper.ImGui_CreateImage(
-            path
-        )
-
-
+    local img = reaper.ImGui_CreateImage(path)
     if img then
 
         ----------------------------------------------------
@@ -1871,110 +1828,61 @@ local function Loop()
 		  -- Available width
 		  ------------------------------------------------
 
-            local available =
-                reaper.ImGui_GetContentRegionAvail(
-                    ctx
-                )
+		  local available = reaper.ImGui_GetContentRegionAvail(ctx)
 
+		  ------------------------------------------------
+		  -- Number of columns
+		  ------------------------------------------------
 
-            ------------------------------------------------
-            -- Number of columns
-            ------------------------------------------------
+		  local columns = math.max(1, math.floor(available / (ITEM_WIDTH + 20)))
 
-            local columns =
-                math.max(
-                    1,
-                    math.floor(
-                        available /
-                        (ITEM_WIDTH + 20)
-                    )
-                )
+		  ------------------------------------------------
+		  -- BEGIN TABLE
+		  ------------------------------------------------
 
+		  local table_visible = reaper.ImGui_BeginTable(ctx, "PluginTable", columns)
+		  if table_visible then
 
-            ------------------------------------------------
-            -- BEGIN TABLE
-            ------------------------------------------------
-
-            local table_visible =
-                reaper.ImGui_BeginTable(
-                    ctx,
-                    "PluginTable",
-                    columns
-                )
-
-
-            if table_visible then
-
-                ------------------------------------------------
-                -- PLUGIN LOOP
-                ------------------------------------------------
+			 ------------------------------------------------
+			 -- PLUGIN LOOP
+			 ------------------------------------------------
 
                 for _, name in ipairs(plugins) do
 
-                    local lower_name =
-                        name:lower()
+				   local lower_name = name:lower()
+				   local lower_filter = filter_text:lower()
 
+				   local match = filter_text == "" or lower_name:find(lower_filter, 1, true)
 
-                    local lower_filter =
-                        filter_text:lower()
+				   if match then
 
+					  ------------------------------------------------
+					  -- NEXT COLUMN
+					  ------------------------------------------------
 
-                    local match =
-					   filter_text == ""
-					   or
-					   lower_name:find(
-						  lower_filter,
-						  1,
-						  true
-					   )
-
-
-					 if match then
-
-                        ------------------------------------------------
-                        -- NEXT COLUMN
-                        ------------------------------------------------
-
-                        reaper.ImGui_TableNextColumn(
-                            ctx
-                        )
-
+                        reaper.ImGui_TableNextColumn(ctx)
 
                         ------------------------------------------------
                         -- UNIQUE ID
                         ------------------------------------------------
 
-                        reaper.ImGui_PushID(
-                            ctx,
-                            name
-                        )
-
+                        reaper.ImGui_PushID(ctx, name)
 
                         ------------------------------------------------
                         -- IMAGE
                         ------------------------------------------------
 
-                        local img =
-                            GetImage(
-                                name
-                            )
+                        local img = GetImage(name)
 
+						local clicked = false
 
-                        local clicked = false
+						if img then
+						   clicked = DrawThumbnail(name, img)
 
+						   reaper.ImGui_Spacing(ctx)
 
-                        if img then
-
-                            clicked =
-                                DrawThumbnail(
-                                    name,
-                                    img
-                                )
-
-                            reaper.ImGui_Spacing(ctx)
-
-                            -- Edit controls for existing thumbnail
-                            if reaper.ImGui_Button(ctx, "Replace", math.floor(ITEM_WIDTH/2) - 4, 20) then
+						   -- Edit controls for existing thumbnail
+						   if reaper.ImGui_Button(ctx, "Replace", math.floor(ITEM_WIDTH/2) - 4, 20) then
                                 local retval, sel = reaper.GetUserFileNameForRead("", "Select image to replace thumbnail", "")
                                 if sel and sel ~= "" then
                                     local src = sel
@@ -2061,7 +1969,6 @@ local function Loop()
                             end
                         end
 
-
                         ------------------------------------------------
                         -- CLICK
                         ------------------------------------------------
@@ -2076,18 +1983,18 @@ local function Loop()
 
                         reaper.ImGui_TextWrapped(ctx, CleanName(name))
 
-                        ------------------------------------------------
-                        -- TYPE
-                        ------------------------------------------------
+						------------------------------------------------
+						-- TYPE
+						------------------------------------------------
 
-                        reaper.ImGui_TextDisabled(ctx, GetPluginType(name) or "")
-                        reaper.ImGui_Spacing(ctx)
+						reaper.ImGui_TextDisabled(ctx, GetPluginType(name) or "")
+						reaper.ImGui_Spacing(ctx)
 
-                        ------------------------------------------------
-                        -- POP ID
-                        ------------------------------------------------
+						------------------------------------------------
+						-- POP ID
+						------------------------------------------------
 
-                        reaper.ImGui_PopID(ctx)
+						reaper.ImGui_PopID(ctx)
 					 end
                 end
 
