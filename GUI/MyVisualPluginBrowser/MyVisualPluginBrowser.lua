@@ -1887,42 +1887,41 @@ local function Loop()
 
 						   reaper.ImGui_Spacing(ctx)
 
-						   -- Edit controls for existing thumbnail
-						   if reaper.ImGui_Button(ctx, "Replace", math.floor(ITEM_WIDTH/2) - 4, 20) then
-                                local retval, sel = reaper.GetUserFileNameForRead("", "Select image to replace thumbnail", "")
-                                if sel and sel ~= "" then
-                                    local src = sel
-                                    local dest = GetThumbnailPath(name)
-                                    local ok = pcall(function()
-                                        local fr = io.open(src, "rb")
-                                        if fr then
-                                            local data = fr:read("*a")
-                                            fr:close()
-                                            local fw = io.open(dest, "wb")
-                                            if fw then fw:write(data) fw:close() end
-                                        end
-                                    end)
-                                    if ok then
-                                        image_cache[name] = nil
-                                    else
-                                        reaper.ShowMessageBox("Failed to replace thumbnail.", SCRIPT_NAME, 0)
-                                    end
-                                end
-                            end
+						   -- -- Edit controls for existing thumbnail
+						   -- if reaper.ImGui_Button(ctx, "Replace", math.floor(ITEM_WIDTH/2) - 4, 20) then
+                           --      local retval, sel = reaper.GetUserFileNameForRead("", "Select image to replace thumbnail", "")
+                           --      if sel and sel ~= "" then
+                           --          local src = sel
+                           --          local dest = GetThumbnailPath(name)
+                           --          local ok = pcall(function()
+                           --              local fr = io.open(src, "rb")
+                           --              if fr then
+                           --                  local data = fr:read("*a")
+                           --                  fr:close()
+                           --                  local fw = io.open(dest, "wb")
+                           --                  if fw then fw:write(data) fw:close() end
+                           --              end
+                           --          end)
+                           --          if ok then
+                           --              image_cache[name] = nil
+                           --          else
+                           --              reaper.ShowMessageBox("Failed to replace thumbnail.", SCRIPT_NAME, 0)
+                           --          end
+                           --      end
+                           --  end
 
-                            reaper.ImGui_SameLine(ctx)
-                            if reaper.ImGui_Button(ctx, "Clear", math.ceil(ITEM_WIDTH/2) - 4, 20) then
-                                local dest = GetThumbnailPath(name)
-                                local ok = pcall(function()
-                                    os.remove(dest)
-                                end)
-                                if ok then
-                                    image_cache[name] = nil
-                                else
-                                    reaper.ShowMessageBox("Failed to remove thumbnail.", SCRIPT_NAME, 0)
-                                end
-                            end
-
+						   -- reaper.ImGui_SameLine(ctx)
+						   -- if reaper.ImGui_Button(ctx, "Clear", math.ceil(ITEM_WIDTH/2) - 4, 20) then
+                           --      local dest = GetThumbnailPath(name)
+                           --      local ok = pcall(function()
+                           --          os.remove(dest)
+                           --      end)
+                           --      if ok then
+                           --          image_cache[name] = nil
+                           --      else
+                           --          reaper.ShowMessageBox("Failed to remove thumbnail.", SCRIPT_NAME, 0)
+                           --      end
+                           --  end
 
                         else
 
