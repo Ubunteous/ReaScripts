@@ -83,38 +83,38 @@ local OPEN_WAIT_FRAMES = 20 -- default
 -- -- does not preserve order
 -- local function keys(table)
 --    local keys = {}
---    for key in pairs(table) do
--- 	  keys[#keys+1] = key
---    end
---    return keys
--- end
+   --    for key in pairs(table) do
+   -- 	  keys[#keys+1] = key
+   --    end
+   --    return keys
+   -- end
 
-local type_enabled = {
-   JS = false,
-   VST2 = false,
-   VST2i = false,
-   VST3 = false,
-   VST3i = false,
-   CLAP = true,
-   CLAPi = true,
-   -- AU = false,
-   -- DX = false,
-}
-local plugin_types_ordered = { "JS", "VST2", "VST2i", "VST3", "VST3i", "CLAP", "CLAPi" }
+   local type_enabled = {
+	  JS = false,
+	  VST2 = false,
+	  VST2i = false,
+	  VST3 = false,
+	  VST3i = false,
+	  CLAP = false,
+	  CLAPi = true,
+	  -- AU = false,
+	  -- DX = false,
+   }
+   local plugin_types_ordered = { "JS", "VST2", "VST2i", "VST3", "VST3i", "CLAP", "CLAPi" }
 
-local plugin_category_enabled =  {
-   EQ = {
-	  ENABLED = false,
-	  PLUGINS = { "CLAP: Uhbik EQ (u-he)" },
-   },
-   COMPRESSOR = {
-	  ENABLED = false,
-	  PLUGINS = { "CLAP: Presswerk (u-he)" }
-   },
-}
-local plugin_categories_ordered = { "EQ", "COMPRESSOR" }
+   local plugin_category_enabled =  {
+	  EQ = {
+		 ENABLED = false,
+		 PLUGINS = { "CLAP: Uhbik EQ (u-he)" },
+	  },
+	  COMPRESSOR = {
+		 ENABLED = false,
+		 PLUGINS = { "CLAP: Presswerk (u-he)" }
+	  },
+   }
+   local plugin_categories_ordered = { "EQ", "COMPRESSOR" }
 
-local function no_plugin_category_enabled()
+   local function no_plugin_category_enabled()
    for _, category in pairs(plugin_category_enabled) do
 	  if category["ENABLED"] == true then return false end
    end
@@ -215,16 +215,15 @@ end
 
 
 ------------------------------------------------------------
--- CLEAN PLUGIN NAME
+-- CLEAN PLUGIN NAME AND VENDOR NAME
 ------------------------------------------------------------
 
+local function VendorName(name)
+   return string.match(name, "%((.-)%)") or ""
+end
+
 local function CleanName(name)
-
-   name =
-	  tostring(
-		 name or ""
-	  )
-
+   name = tostring(name or "")
 
    --------------------------------------------------------
    -- Remove plugin type prefix
@@ -242,6 +241,12 @@ local function CleanName(name)
    --------------------------------------------------------
 
    name = name:gsub("%b[]", "")
+
+   --------------------------------------------------------
+   -- Remove vendor
+   --------------------------------------------------------
+
+   name = name:gsub(" %(.*", "")
 
    --------------------------------------------------------
    -- Windows invalid filename characters
@@ -266,21 +271,19 @@ local function CleanName(name)
    end
 
    return name
-
 end
-
 
 ------------------------------------------------------------
 -- THUMBNAIL PATH
 ------------------------------------------------------------
 
 local function GetThumbnailPath(name)
-
    return CAPTURE_DIR
+	  .. "/"
+	  .. VendorName(name)
 	  .. "/"
 	  .. CleanName(name)
 	  .. ".png"
-
 end
 
 
@@ -446,10 +449,8 @@ local function LoadPlugins()
 		 IsTypeEnabled(name) and
 		 (no_plugin_category_enabled() or IsCategoryEnabled(name))
 	  then
-		 -- remove vendor from plugins name
-		 name = name:gsub(" %(.*%)", "")
 		 table.insert(result, name)
-   end
+	  end
 
    i = i + 1
    end
