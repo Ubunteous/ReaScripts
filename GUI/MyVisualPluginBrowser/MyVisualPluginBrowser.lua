@@ -83,40 +83,248 @@ local OPEN_WAIT_FRAMES = 20 -- default
 -- -- does not preserve order
 -- local function keys(table)
 --    local keys = {}
-   --    for key in pairs(table) do
-   -- 	  keys[#keys+1] = key
-   --    end
-   --    return keys
-   -- end
+--    for key in pairs(table) do
+-- 	  keys[#keys+1] = key
+--    end
+--    return keys
+-- end
 
-   local type_enabled = {
-	  JS = false,
-	  LV2 = false,
-	  LV2i = false,
-	  VST2 = false,
-	  VST2i = false,
-	  VST3 = false,
-	  VST3i = false,
-	  CLAP = false,
-	  CLAPi = true,
-	  -- AU = false,
-	  -- DX = false,
-   }
-   local plugin_types_ordered = { "JS", "LV2", "LV2i", "VST", "VSTi", "VST3", "VST3i", "CLAP", "CLAPi" }
+local type_enabled = {
+   JS = false,
+   LV2 = false,
+   LV2i = false,
+   VST2 = false,
+   VST2i = false,
+   VST3 = false,
+   VST3i = false,
+   CLAP = false,
+   CLAPi = true,
+   -- AU = false,
+   -- DX = false,
+}
+local plugin_types_ordered = { "JS", "LV2", "LV2i", "VST", "VSTi", "VST3", "VST3i", "CLAP", "CLAPi" }
 
-   local plugin_category_enabled =  {
-	  EQ = {
-		 ENABLED = false,
-		 PLUGINS = { "CLAP: Uhbik EQ (u-he)" },
+local plugin_category_enabled =  {
+   EQ = {
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAP: Filterscape (u-he)",
+		 "CLAP: FilterscapeQ6 (u-he)",
+		 "CLAP: TAL-Filter-2 (TAL-Togu Audio Line)",
+		 "CLAP: Uhbik EQ (u-he)",
+		 "VST3: apQualizr2 (apulSoft)",
+		 "VST3: EQuilibrium (DMGAudio)",
+		 "VST3: TB Equalizer Pro (ToneBoosters)",
+		 "VST3: TB_Equalizer_v4 (ToneBoosters)",
+		 "VST3: TB_Morphit_v1 (ToneBoosters)",
+		 "VST3: TDR Arbiter (Tokyo Dawn Labs)",
+		 "VST3: TDR Elliptical (Tokyo Dawn Labs)",
+		 "VST3: TDR Infrasonic (Tokyo Dawn Labs)",
+		 "VST3: TDR Nova (Tokyo Dawn Labs)",
+		 "VST3: TDR Nova GE (Tokyo Dawn Labs)",
+		 "VST3: TDR SlickEQ M (Tokyo Dawn Labs)",
+		 "VST3: TDR Ultrasonic (Tokyo Dawn Labs)",
+		 "VST3: TDR VOS SlickEQ GE (Tokyo Dawn Labs)",
 	  },
-	  COMPRESSOR = {
-		 ENABLED = false,
-		 PLUGINS = { "CLAP: Presswerk (u-he)" }
+   },
+   COMP = { -- COMPRESSOR
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAP: Presswerk (u-he)",
+		 "CLAP: Uhbik Compressor (u-he)",
+		 "LV2: Couture (Auburn Sounds) (Mono)",
+		 "LV2: Couture (Auburn Sounds)",
+		 "LV2: Lens (Auburn Sounds) (Mono)",
+		 "LV2: Lens (Auburn Sounds)",
+		 "LV2: Renegate (Auburn Sounds) (Mono)",
+		 "LV2: Renegate (Auburn Sounds)",
+		 "VST3: Couture (Auburn Sounds)",
+		 "VST3: DC8C3 (Klanghelm)",
+		 "VST3: Lens (Auburn Sounds)",
+		 "VST3: MJUC (Klanghelm)",
+		 "VST3: Presswerk (u-he)",
+		 "VST3: Renegate (Auburn Sounds)",
+		 "VST3: TB_Compressor_v4 (ToneBoosters)",
+		 "VST3: TB_MBC_v1 (ToneBoosters)",
+		 "VST3: TDR Kotelnikov GE (Tokyo Dawn Labs)",
+		 "VST3: TDR Molot GE (Tokyo Dawn Labs)",
+		 "VST3: TrackComp (DMGAudio)",
+		 "VST3: TrackDS (DMGAudio)",
+		 "VST3: TrackGate (DMGAudio)",
 	  },
+   },
+   LIMIT = {
+	  ENABLED = false,
+	  PLUGINS = {
+		 "VST3: Limitless (DMGAudio)",
+		 "VST3: Multiplicity (DMGAudio)",
+		 "VST3: TB_Barricade_v4 (ToneBoosters)",
+		 "VST3: TDR Limiter 6 GE (Tokyo Dawn Labs)",
+		 "VST3: TrackLimit (DMGAudio)",
+		 "VST: TDR Limiter 6 GE (Tokyo Dawn Labs)",
+	  },
+   },
+   ANALYSE = { -- ANALYSIS
+	  ENABLED = false,
+	  PLUGINS = {
+		 "VST3: TDR Prism (Tokyo Dawn Labs)",
+		 "VST3: TrackControl (DMGAudio)",
+		 "VST3: VUMTdeluxe (Klanghelm)",
+		 "VST3: Youlean Loudness Meter 2 (Youlean) (24ch)",
+		 "VST: Youlean Loudness Meter 2 (Youlean) (24ch)",
+	  },
+   },
+   DELAY = {
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAP: MFM2 (u-he)",
+		 "CLAP: Uhbik Delay (u-he)",
+		 "VST3: TENS (Klanghelm)",
+		 "VST3: ValhallaDelay (Valhalla DSP, LLC)",
+	  },
+   },
+   REVERB = {
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAP: Uhbik Ambience (u-he)",
+		 "LV2: Selene (Auburn Sounds) (1->2ch)",
+		 "LV2: Selene (Auburn Sounds)",
+		 "VST3: apVerb (apulSoft)",
+		 "VST3: Selene (Auburn Sounds)",
+		 "VST3: TB_Reverb_v4 (ToneBoosters)",
+		 "VST3: ValhallaFreqEcho (Valhalla DSP, LLC)",
+		 "VST3: ValhallaFutureVerb (Valhalla DSP, LLC)",
+		 "VST3: ValhallaRoom (Valhalla DSP, LLC)",
+		 "VST3: ValhallaShimmer (Valhalla DSP, LLC)",
+		 "VST3: ValhallaVintageVerb (Valhalla DSP, LLC)",
+	  },
+   },
+   DIST = { -- DISTORTION
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAP: Uhbik Runciter (u-he)",
+		 "VST3: SDRR2 (Klanghelm)",
+		 "VST3: apShaper (apulSoft)",
+	  },
+   },
+   MISC = {
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAP: Uhbik Flanger (u-he)",
+		 "CLAP: Uhbik Grainshift (u-he)",
+		 "CLAP: Uhbik Phaser (u-he)",
+		 "CLAP: Uhbik Shifter (u-he)",
+		 "CLAP: Uhbik Tremolo (u-he)",
+		 "LV2: Graillon 3 (Auburn Sounds) (Mono)",
+		 "LV2: Graillon 3 (Auburn Sounds)",
+		 "LV2: Inner Pitch (Auburn Sounds) (Mono)",
+		 "LV2: Inner Pitch (Auburn Sounds)",
+		 "LV2: Panagement 2 (Auburn Sounds)",
+		 "LV2: Psypan 2 (Auburn Sounds)",
+		 "VST3: apUnmask (apulSoft)",
+		 "VST3: Panagement 2 (Auburn Sounds)",
+		 "VST3: Psypan 2 (Auburn Sounds)",
+		 "VST3: ScalerAudio 2 (Plugin Boutique)",
+		 "VST3: ValhallaSpaceModulator (Valhalla DSP, LLC)",
+		 "VST3i: Harmony Bloom (Mario Nieto)",
+		 "VSTi: Scaler 2 (Plugin Boutique)",
+	  },
+   },
+   ANALOG = {
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAPi: Diva (u-he)",
+		 "CLAPi: OB-Xf (Surge Synth Team)",
+		 "CLAPi: Repro-1 (u-he)",
+		 "CLAPi: Repro-5 (u-he)",
+		 "CLAPi: TAL BassLine 101 (TAL-Togu Audio Line)",
+		 "CLAPi: TAL U-No-LX-V2 (TAL-Togu Audio Line)",
+		 "CLAPi: TAL-J-8 (TAL-Togu Audio Line)",
+		 "CLAPi: TAL-J8X (TAL-Togu Audio Line)",
+		 "CLAPi: TAL-NoiseMaker (TAL-Togu Audio Line)",
+		 "CLAPi: TAL-Pha (TAL-Togu Audio Line)",
+		 "VST3i: OB-Xf (Surge Synth Team)",
+		 "VST3i: Obsession (Synapse Audio)",
+		 "VST3i: Primer 2 (Audible Genius)",
+		 "VST3i: The Legend (Synapse Audio)",
+		 "VSTi: Primer 2 (Audible Genius)",
+	  },
+   },
+   WT = { -- WAVETABLE
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAPi: DUNE 3 (Synapse Audio)",
+		 "CLAPi: Hive (u-he)",
+		 "VST3i: DUNE 3 (Synapse Audio)",
+		 "VST3i: Serum 2 (Xfer Records)",
+	  },
+   },
+   FM = {
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAPi: Aalto 2 (Madrona Labs)",
+		 "CLAPi: Bazille (u-he)",
+		 "VST3i: Aalto 2 (Madrona Labs) (4 out)",
+	  },
+   },
+   ADV = { -- ADVANCED SYNTH (additive, modular...)
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAPi: ACE (u-he)",
+		 "CLAPi: FilterscapeVA (u-he)",
+		 "CLAPi: TAL Mod (TAL-Togu Audio Line)",
+		 "CLAPi: Zebra2 (u-he)",
+		 "CLAPi: Zebra3 (u-he)",
+		 "CLAPi: ZebraHZ (u-he)",
+		 "CLAPi: Zebralette (u-he)",
+		 "CLAPi: Zebralette3 (u-he)",
+		 "LV2: Cardinal FX (DISTRHO)",
+		 "LV2: Cardinal Mini (DISTRHO) (7ch)",
+		 "LV2i: Cardinal Synth (DISTRHO) (2 out)",
+		 "VST3: Cardinal FX (DISTRHO)",
+		 "VST3i: Cardinal Synth (DISTRHO)",
+		 "VSTi: The Mangle (Sound Guru)",
+	  },
+   },
+   SAMPLE = {
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAP: Zebrify (u-he)",
+		 "CLAPi: TAL Sampler (TAL-Togu Audio Line)",
+		 "CLAPi: TAL-Drum (TAL-Togu Audio Line)",
+		 "VST3i: TAL Sampler (TAL-Togu Audio Line)",
+		 "VST3i: TAL-Drum (TAL-Togu Audio Line)",
+		 "VST3i: TX16Wx (CWITEC) (2->24ch)",
+		 "VSTi: SINE Player (Orchestral Tools) (32 out)",
+		 "VSTi: TX16Wx (CWITEC) (2->24ch)",
+	  },
+   },
+   UHBIK = {
+	  ENABLED = false,
+	  PLUGINS = {
+		 "CLAP: Uhbik Ambience (u-he)",
+		 "CLAP: Uhbik Compressor (u-he)",
+		 "CLAP: Uhbik Delay (u-he)",
+		 "CLAP: Uhbik EQ (u-he)",
+		 "CLAP: Uhbik Flanger (u-he)",
+		 "CLAP: Uhbik Grainshift (u-he)",
+		 "CLAP: Uhbik Phaser (u-he)",
+		 "CLAP: Uhbik Runciter (u-he)",
+		 "CLAP: Uhbik Shifter (u-he)",
+		 "CLAP: Uhbik Tremolo (u-he)",
+	  }
    }
-   local plugin_categories_ordered = { "EQ", "COMPRESSOR" }
+}
+local plugin_categories_ordered = { "EQ", "COMP", "LIMIT", "ANALYSE", "DELAY", "REVERB", "DIST", "MISC", "ANALOG", "WT", "FM", "ADV", "SAMPLE", "UHBIK" }
 
-   local function no_plugin_category_enabled()
+local function no_plugin_type_enabled()
+   for _, value in pairs(type_enabled) do
+	  if value == true then return false end
+   end
+   return true
+end
+
+local function no_plugin_category_enabled()
    for _, category in pairs(plugin_category_enabled) do
 	  if category["ENABLED"] == true then return false end
    end
@@ -282,7 +490,7 @@ end
 
 local function GetThumbnailPath(name)
    local vendor = VendorName(name)
-   if vendor then vendor = vendor.."/" end
+   if vendor then vendor = vendor.."/" else vendor = "" end
 
    return CAPTURE_DIR
 	  .. "/"
@@ -395,20 +603,23 @@ local function GetPluginType(name)
    return nil
 end
 
-local function GetPluginCategory(candidate_name)
+local function GetPluginCategories(candidate_name)
    if not candidate_name then
 	  return nil
    end
 
+   local candidate_categories = {}
    for _, category in pairs(plugin_categories_ordered) do
 	  for _, plugin_name in pairs(plugin_category_enabled[category]["PLUGINS"]) do
 		 if plugin_name == candidate_name then
-			return category
+			table.insert(candidate_categories, category)
 		 end
 	  end
    end
 
-   return nil
+   if candidate_categories == {} then return nil end
+
+   return candidate_categories
 end
 
 ------------------------------------------------------------
@@ -424,9 +635,14 @@ end
 
 -- category is compressor, eq...
 local function IsCategoryEnabled(name)
-   local plugin_category = GetPluginCategory(name)
-   if not plugin_category then return false end
-   return plugin_category_enabled[plugin_category]["ENABLED"] == true
+   local candidate_categories = GetPluginCategories(name)
+   if not candidate_categories then return false end
+
+   for _, candidate_category in pairs(candidate_categories) do
+	  if plugin_category_enabled[candidate_category]["ENABLED"] then return true end
+   end
+
+   return false
 end
 
 ------------------------------------------------------------
@@ -434,29 +650,26 @@ end
 ------------------------------------------------------------
 
 local function LoadPlugins()
-
    local result = {}
    local i = 0
-   local is_any_plugin_category_enabled = not no_plugin_category_enabled()
+   local is_any_plugin_type_enabled = not no_plugin_type_enabled() -- vst, clap...
+   local is_any_plugin_category_enabled = not no_plugin_category_enabled() -- eq, comp...
 
    while true do
-
-	  local retval,
-		 name =
-		 reaper.EnumInstalledFX(i)
+	  local retval, name = reaper.EnumInstalledFX(i)
 
 	  if not retval then
 		 break
 	  end
 
 	  if name and name ~= "" and
-		 (is_any_plugin_category_enabled or IsTypeEnabled(name)) and
+		 ((is_any_plugin_category_enabled and not is_any_plugin_type_enabled) or IsTypeEnabled(name)) and
 		 (not is_any_plugin_category_enabled or IsCategoryEnabled(name))
 	  then
 		 table.insert(result, name)
 	  end
 
-   i = i + 1
+	  i = i + 1
    end
 
 
@@ -485,10 +698,7 @@ end
 ------------------------------------------------------------
 
 local function RefreshPluginDatabase()
-
-   plugins =
-	  LoadPlugins()
-
+   plugins = LoadPlugins()
 end
 
 
@@ -497,16 +707,8 @@ end
 ------------------------------------------------------------
 
 local function IsTrackValid(track)
-
-   return track ~= nil
-	  and reaper.ValidatePtr2(
-		 0,
-		 track,
-		 "MediaTrack*"
-							 )
-
+   return track ~= nil and reaper.ValidatePtr2(0, track, "MediaTrack*")
 end
-
 
 ------------------------------------------------------------
 -- REMOVE OLD SCANNER TRACKS
@@ -681,17 +883,17 @@ local function RemoveCurrentFX()
 		 -- Delete FX
 		 ------------------------------------------------
 
-            reaper.TrackFX_Delete(
-                temp_track,
-                current_fx
-            )
+		 reaper.TrackFX_Delete(
+			temp_track,
+			current_fx
+		 )
 
-        end
+	  end
 
-    end
+   end
 
 
-    current_fx = nil
+   current_fx = nil
 
 end
 
@@ -702,19 +904,19 @@ end
 
 local function DeleteTempTrack()
 
-    RemoveCurrentFX()
+   RemoveCurrentFX()
 
 
-    if IsTrackValid(temp_track) then
+   if IsTrackValid(temp_track) then
 
-        reaper.DeleteTrack(
-            temp_track
-        )
+	  reaper.DeleteTrack(
+		 temp_track
+	  )
 
-    end
+   end
 
 
-    temp_track = nil
+   temp_track = nil
 
 end
 
@@ -725,13 +927,13 @@ end
 
 local function StopScan()
 
-    scanning = false
+   scanning = false
 
-    scan_stage = "idle"
+   scan_stage = "idle"
 
-    wait_frames = 0
+   wait_frames = 0
 
-    DeleteTempTrack()
+   DeleteTempTrack()
 
 end
 
@@ -741,184 +943,184 @@ end
 ------------------------------------------------------------
 
 local function CaptureFXWindow(
-    track,
-    fx_idx,
-    filename
-)
+	  track,
+	  fx_idx,
+	  filename
+							  )
 
-    --------------------------------------------------------
-    -- Get floating FX window
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Get floating FX window
+   --------------------------------------------------------
 
-    local hwnd =
-        reaper.TrackFX_GetFloatingWindow(
-            track,
-            fx_idx
-        )
-
-
-    if not hwnd then
-        return false
-    end
+   local hwnd =
+	  reaper.TrackFX_GetFloatingWindow(
+		 track,
+		 fx_idx
+	  )
 
 
-    --------------------------------------------------------
-    -- Bring window to foreground
-    --------------------------------------------------------
-
-    reaper.JS_Window_SetForeground(
-        hwnd
-    )
-
-    reaper.JS_Window_SetFocus(
-        hwnd
-    )
-
-	--------------------------------------------------------
-    -- Get window dimensions
-    --------------------------------------------------------
-
-    local ok,
-	   left,
-	   top,
-	   right,
-	   bottom =
-	   reaper.JS_Window_GetRect(
-		  hwnd
-	   )
+   if not hwnd then
+	  return false
+   end
 
 
-    if not ok then
-        return false
-    end
+   --------------------------------------------------------
+   -- Bring window to foreground
+   --------------------------------------------------------
+
+   reaper.JS_Window_SetForeground(
+	  hwnd
+   )
+
+   reaper.JS_Window_SetFocus(
+	  hwnd
+   )
+
+   --------------------------------------------------------
+   -- Get window dimensions
+   --------------------------------------------------------
+
+   local ok,
+	  left,
+	  top,
+	  right,
+	  bottom =
+	  reaper.JS_Window_GetRect(
+		 hwnd
+	  )
 
 
-    local width =
-        right - left
+   if not ok then
+	  return false
+   end
 
 
-    local height =
-        bottom - top
+   local width =
+	  right - left
 
 
-    if width <= 0
-       or height <= 0
-    then
-
-        return false
-
-    end
+   local height =
+	  bottom - top
 
 
-    --------------------------------------------------------
-    -- Get source window DC
-    --------------------------------------------------------
+   if width <= 0
+	  or height <= 0
+   then
 
-    local src_dc =
-        reaper.JS_GDI_GetWindowDC(
-            hwnd
-        )
+	  return false
 
-
-    if not src_dc then
-        return false
-    end
+   end
 
 
-    --------------------------------------------------------
-    -- Create bitmap
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Get source window DC
+   --------------------------------------------------------
 
-    local bitmap =
-        reaper.JS_LICE_CreateBitmap(
-            true,
-            width,
-            height
-        )
+   local src_dc =
+	  reaper.JS_GDI_GetWindowDC(
+		 hwnd
+	  )
 
 
-    if not bitmap then
-
-        reaper.JS_GDI_ReleaseDC(
-            hwnd,
-            src_dc
-        )
-
-        return false
-
-    end
+   if not src_dc then
+	  return false
+   end
 
 
-    --------------------------------------------------------
-    -- Get destination DC
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Create bitmap
+   --------------------------------------------------------
 
-    local dest_dc =
-        reaper.JS_LICE_GetDC(
-            bitmap
-        )
-
-
-    if not dest_dc then
-
-        reaper.JS_LICE_DestroyBitmap(
-            bitmap
-        )
-
-        reaper.JS_GDI_ReleaseDC(
-            hwnd,
-            src_dc
-        )
-
-        return false
-
-    end
+   local bitmap =
+	  reaper.JS_LICE_CreateBitmap(
+		 true,
+		 width,
+		 height
+	  )
 
 
-    --------------------------------------------------------
-    -- Copy window
-    --------------------------------------------------------
+   if not bitmap then
 
-    reaper.JS_GDI_Blit(
-        dest_dc,
-        0,
-        0,
-        src_dc,
-        0,
-        0,
-        width,
-        height
-    )
+	  reaper.JS_GDI_ReleaseDC(
+		 hwnd,
+		 src_dc
+	  )
+
+	  return false
+
+   end
 
 
-    --------------------------------------------------------
-    -- Save PNG
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Get destination DC
+   --------------------------------------------------------
 
-    local success =
-        reaper.JS_LICE_WritePNG(
-            filename,
-            bitmap,
-            false
-        )
+   local dest_dc =
+	  reaper.JS_LICE_GetDC(
+		 bitmap
+	  )
 
 
-    --------------------------------------------------------
-    -- Cleanup
-    --------------------------------------------------------
+   if not dest_dc then
 
-    reaper.JS_GDI_ReleaseDC(
-        hwnd,
-        src_dc
-    )
+	  reaper.JS_LICE_DestroyBitmap(
+		 bitmap
+	  )
+
+	  reaper.JS_GDI_ReleaseDC(
+		 hwnd,
+		 src_dc
+	  )
+
+	  return false
+
+   end
 
 
-    reaper.JS_LICE_DestroyBitmap(
-        bitmap
-    )
+   --------------------------------------------------------
+   -- Copy window
+   --------------------------------------------------------
+
+   reaper.JS_GDI_Blit(
+	  dest_dc,
+	  0,
+	  0,
+	  src_dc,
+	  0,
+	  0,
+	  width,
+	  height
+   )
 
 
-    return success == true
+   --------------------------------------------------------
+   -- Save PNG
+   --------------------------------------------------------
+
+   local success =
+	  reaper.JS_LICE_WritePNG(
+		 filename,
+		 bitmap,
+		 false
+	  )
+
+
+   --------------------------------------------------------
+   -- Cleanup
+   --------------------------------------------------------
+
+   reaper.JS_GDI_ReleaseDC(
+	  hwnd,
+	  src_dc
+   )
+
+
+   reaper.JS_LICE_DestroyBitmap(
+	  bitmap
+   )
+
+
+   return success == true
 
 end
 
@@ -929,73 +1131,73 @@ end
 
 local function StartScan()
 
-    if scanning then
-        return
-    end
+   if scanning then
+	  return
+   end
 
 
-    --------------------------------------------------------
-    -- Refresh plugin list
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Refresh plugin list
+   --------------------------------------------------------
 
-    RefreshPluginDatabase()
-
-
-    if #plugins == 0 then
-
-        reaper.ShowMessageBox(
-            "No plugins match your selected types.",
-            SCRIPT_NAME,
-            0
-        )
-
-        return
-
-    end
+   RefreshPluginDatabase()
 
 
-    --------------------------------------------------------
-    -- Remove old scanner
-    --------------------------------------------------------
+   if #plugins == 0 then
 
-    DeleteTempTrack()
+	  reaper.ShowMessageBox(
+		 "No plugins match your selected types.",
+		 SCRIPT_NAME,
+		 0
+	  )
 
+	  return
 
-    --------------------------------------------------------
-    -- Create scanner track
-    --------------------------------------------------------
-
-    if not CreateTempTrack() then
-
-        reaper.ShowMessageBox(
-            "Could not create scanner track.",
-            SCRIPT_NAME,
-            0
-        )
-
-        return
-
-    end
+   end
 
 
-    --------------------------------------------------------
-    -- Start
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Remove old scanner
+   --------------------------------------------------------
 
-    scan_index = 1
+   DeleteTempTrack()
 
-    scan_done = 0
 
-    scan_total =
-        #plugins
+   --------------------------------------------------------
+   -- Create scanner track
+   --------------------------------------------------------
 
-    current_fx = nil
+   if not CreateTempTrack() then
 
-    wait_frames = 0
+	  reaper.ShowMessageBox(
+		 "Could not create scanner track.",
+		 SCRIPT_NAME,
+		 0
+	  )
 
-    scan_stage = "load"
+	  return
 
-    scanning = true
+   end
+
+
+   --------------------------------------------------------
+   -- Start
+   --------------------------------------------------------
+
+   scan_index = 1
+
+   scan_done = 0
+
+   scan_total =
+	  #plugins
+
+   current_fx = nil
+
+   wait_frames = 0
+
+   scan_stage = "load"
+
+   scanning = true
 
 end
 
@@ -1007,7 +1209,7 @@ end
 local function RunScanner()
    if not scanning then
 	  return
-    end
+   end
 
    --------------------------------------------------------
    -- FINISHED
@@ -1015,305 +1217,305 @@ local function RunScanner()
 
    if scan_index > #plugins then
 
-        StopScan()
+	  StopScan()
 
-        return
+	  return
 
-    end
+   end
 
 
-    --------------------------------------------------------
-    -- WAIT
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- WAIT
+   --------------------------------------------------------
 
-    if wait_frames > 0 then
+   if wait_frames > 0 then
 
-        wait_frames =
-            wait_frames - 1
+	  wait_frames =
+		 wait_frames - 1
 
-        return
+	  return
 
-    end
+   end
 
 
-    --------------------------------------------------------
-    -- CURRENT PLUGIN
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- CURRENT PLUGIN
+   --------------------------------------------------------
 
-	local plugin_name =
-	   plugins[scan_index]
+   local plugin_name =
+	  plugins[scan_index]
 
-    -- skip if user marked this plugin to be skipped
-    if skip_map[plugin_name] then
-        scan_index = scan_index + 1
-        return
-    end
+   -- skip if user marked this plugin to be skipped
+   if skip_map[plugin_name] then
+	  scan_index = scan_index + 1
+	  return
+   end
 
-	-- skip if does not match search box (when used)
-	if filter_text ~= "" then
-	   local lower_plugin_name=plugins[scan_index]:lower()
-	   local lower_filter = filter_text:lower()
-	   local match = lower_plugin_name:find(lower_filter, 1, true)
+   -- skip if does not match search box (when used)
+   if filter_text ~= "" then
+	  local lower_plugin_name=plugins[scan_index]:lower()
+	  local lower_filter = filter_text:lower()
+	  local match = lower_plugin_name:find(lower_filter, 1, true)
 
-	   if not match then
-		  scan_index = scan_index + 1
-		  return
-	   end
-	end
+	  if not match then
+		 scan_index = scan_index + 1
+		 return
+	  end
+   end
 
-    local thumbnail = GetThumbnailPath(plugin_name)
+   local thumbnail = GetThumbnailPath(plugin_name)
 
-	--------------------------------------------------------
-	-- SKIP EXISTING THUMBNAIL
-	--------------------------------------------------------
+   --------------------------------------------------------
+   -- SKIP EXISTING THUMBNAIL
+   --------------------------------------------------------
 
-	if scan_stage == "load"
-       and FileExists(thumbnail)
-    then
+   if scan_stage == "load"
+	  and FileExists(thumbnail)
+   then
 
-        scan_done =
-            scan_done + 1
+	  scan_done =
+		 scan_done + 1
 
-        scan_index =
-            scan_index + 1
+	  scan_index =
+		 scan_index + 1
 
-        return
+	  return
 
-    end
+   end
 
 
-    --------------------------------------------------------
-    -- LOAD PLUGIN
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- LOAD PLUGIN
+   --------------------------------------------------------
 
-    if scan_stage == "load" then
+   if scan_stage == "load" then
 
-        ----------------------------------------------------
-        -- Make sure scanner track exists
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- Make sure scanner track exists
+	  ----------------------------------------------------
 
-        if not IsTrackValid(temp_track) then
+	  if not IsTrackValid(temp_track) then
 
-            if not CreateTempTrack() then
+		 if not CreateTempTrack() then
 
-                scan_done =
-                    scan_done + 1
+			scan_done =
+			   scan_done + 1
 
-                scan_index =
-                    scan_index + 1
+			scan_index =
+			   scan_index + 1
 
-                return
+			return
 
-            end
+		 end
 
-        end
+	  end
 
 
-        reaper.SetOnlyTrackSelected(
-            temp_track
-        )
+	  reaper.SetOnlyTrackSelected(
+		 temp_track
+	  )
 
 
-        ----------------------------------------------------
-        -- Add FX
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- Add FX
+	  ----------------------------------------------------
 
-        local fx =
-            reaper.TrackFX_AddByName(
-                temp_track,
-                plugin_name,
-                false,
-                -1
-            )
+	  local fx =
+		 reaper.TrackFX_AddByName(
+			temp_track,
+			plugin_name,
+			false,
+			-1
+		 )
 
 
-        if fx < 0 then
+	  if fx < 0 then
 
-            scan_done =
-                scan_done + 1
+		 scan_done =
+			scan_done + 1
 
-            scan_index =
-                scan_index + 1
+		 scan_index =
+			scan_index + 1
 
-            return
+		 return
 
-        end
+	  end
 
 
-        current_fx = fx
+	  current_fx = fx
 
 
-        ----------------------------------------------------
-        -- OPEN FLOATING WINDOW
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- OPEN FLOATING WINDOW
+	  ----------------------------------------------------
 
-        reaper.TrackFX_Show(
-            temp_track,
-            current_fx,
-            3
-        )
+	  reaper.TrackFX_Show(
+		 temp_track,
+		 current_fx,
+		 3
+	  )
 
 
-        ----------------------------------------------------
-        -- Wait for GUI
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- Wait for GUI
+	  ----------------------------------------------------
 
-        wait_frames =
-            OPEN_WAIT_FRAMES
+	  wait_frames =
+		 OPEN_WAIT_FRAMES
 
 
-        scan_stage =
-            "capture"
+	  scan_stage =
+		 "capture"
 
 
-        return
+	  return
 
-    end
+   end
 
 
-    --------------------------------------------------------
-    -- CAPTURE
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- CAPTURE
+   --------------------------------------------------------
 
-    if scan_stage == "capture" then
+   if scan_stage == "capture" then
 
-        ----------------------------------------------------
-        -- Check FX
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- Check FX
+	  ----------------------------------------------------
 
-        if not IsTrackValid(temp_track)
-           or current_fx == nil
-        then
+	  if not IsTrackValid(temp_track)
+		 or current_fx == nil
+	  then
 
-            scan_done =
-                scan_done + 1
+		 scan_done =
+			scan_done + 1
 
-            scan_index =
-                scan_index + 1
+		 scan_index =
+			scan_index + 1
 
-            scan_stage =
-                "load"
+		 scan_stage =
+			"load"
 
-            return
+		 return
 
-        end
+	  end
 
 
-        ----------------------------------------------------
-        -- Check floating window
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- Check floating window
+	  ----------------------------------------------------
 
-        local hwnd =
-            reaper.TrackFX_GetFloatingWindow(
-                temp_track,
-                current_fx
-            )
+	  local hwnd =
+		 reaper.TrackFX_GetFloatingWindow(
+			temp_track,
+			current_fx
+		 )
 
 
-        ----------------------------------------------------
-        -- Window hasn't appeared yet
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- Window hasn't appeared yet
+	  ----------------------------------------------------
 
-        if not hwnd then
+	  if not hwnd then
 
-            wait_frames = 5
+		 wait_frames = 5
 
-            return
+		 return
 
-        end
+	  end
 
 
-        ----------------------------------------------------
-        -- DIRECT CAPTURE
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- DIRECT CAPTURE
+	  ----------------------------------------------------
 
-        local success =
-            CaptureFXWindow(
-                temp_track,
-                current_fx,
-                thumbnail
-            )
+	  local success =
+		 CaptureFXWindow(
+			temp_track,
+			current_fx,
+			thumbnail
+		 )
 
 
-        ----------------------------------------------------
-        -- SUCCESS
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- SUCCESS
+	  ----------------------------------------------------
 
-        if success
-           and FileExists(thumbnail)
-        then
+	  if success
+		 and FileExists(thumbnail)
+	  then
 
-            ------------------------------------------------
-            -- Clear cached image
-            ------------------------------------------------
+		 ------------------------------------------------
+		 -- Clear cached image
+		 ------------------------------------------------
 
-            image_cache[plugin_name] =
-                nil
+		 image_cache[plugin_name] =
+			nil
 
 
-            ------------------------------------------------
-            -- Count
-            ------------------------------------------------
+		 ------------------------------------------------
+		 -- Count
+		 ------------------------------------------------
 
-            scan_done =
-                scan_done + 1
+		 scan_done =
+			scan_done + 1
 
 
-            ------------------------------------------------
-            -- CLOSE PLUGIN
-            ------------------------------------------------
+		 ------------------------------------------------
+		 -- CLOSE PLUGIN
+		 ------------------------------------------------
 
-            RemoveCurrentFX()
+		 RemoveCurrentFX()
 
 
-            ------------------------------------------------
-            -- NEXT PLUGIN
-            ------------------------------------------------
+		 ------------------------------------------------
+		 -- NEXT PLUGIN
+		 ------------------------------------------------
 
-            scan_index =
-                scan_index + 1
+		 scan_index =
+			scan_index + 1
 
 
-            scan_stage =
-                "load"
+		 scan_stage =
+			"load"
 
 
-            ------------------------------------------------
-            -- Only tiny pause
-            ------------------------------------------------
+		 ------------------------------------------------
+		 -- Only tiny pause
+		 ------------------------------------------------
 
-            wait_frames = 2
+		 wait_frames = 2
 
-        else
+	  else
 
-            ------------------------------------------------
-            -- Capture failed.
-            -- Retry a few times, then skip this plugin.
-            ------------------------------------------------
+		 ------------------------------------------------
+		 -- Capture failed.
+		 -- Retry a few times, then skip this plugin.
+		 ------------------------------------------------
 
-            retry_map[scan_index] = (retry_map[scan_index] or 0) + 1
+		 retry_map[scan_index] = (retry_map[scan_index] or 0) + 1
 
-            if retry_map[scan_index] >= MAX_CAPTURE_RETRIES then
-                Log("Capture failed repeatedly for: " .. tostring(plugin_name) .. "; skipping")
-                -- ensure plugin window is closed and delete fx
-                RemoveCurrentFX()
+		 if retry_map[scan_index] >= MAX_CAPTURE_RETRIES then
+			Log("Capture failed repeatedly for: " .. tostring(plugin_name) .. "; skipping")
+			-- ensure plugin window is closed and delete fx
+			RemoveCurrentFX()
 
-                scan_done = scan_done + 1
-                scan_index = scan_index + 1
-                scan_stage = "load"
-                wait_frames = 2
-                retry_map[scan_index] = nil
-            else
-                -- small backoff before retrying
-                wait_frames = 10
-            end
+			scan_done = scan_done + 1
+			scan_index = scan_index + 1
+			scan_stage = "load"
+			wait_frames = 2
+			retry_map[scan_index] = nil
+		 else
+			-- small backoff before retrying
+			wait_frames = 10
+		 end
 
-        end
+	  end
 
 
-        return
+	  return
 
-    end
+   end
 
 end
 
@@ -1324,17 +1526,17 @@ end
 
 local function AddPlugin(name)
 
-    if not name then
-        return
-    end
+   if not name then
+	  return
+   end
 
-    local track = reaper.GetSelectedTrack(0, 0)
-	if not track then
-	   reaper.ShowMessageBox("Select a track first.", SCRIPT_NAME, 0)
-	   return
-    end
+   local track = reaper.GetSelectedTrack(0, 0)
+   if not track then
+	  reaper.ShowMessageBox("Select a track first.", SCRIPT_NAME, 0)
+	  return
+   end
 
-    reaper.TrackFX_AddByName(track, name, false, -1)
+   reaper.TrackFX_AddByName(track, name, false, -1)
 end
 
 
@@ -1344,65 +1546,65 @@ end
 
 local function GetImage(name)
 
-    --------------------------------------------------------
-    -- Cached
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Cached
+   --------------------------------------------------------
 
-    if image_cache[name] ~= nil then
-	   if image_cache[name] == false then
-            return nil
-        end
-	   return image_cache[name]
-    end
+   if image_cache[name] ~= nil then
+	  if image_cache[name] == false then
+		 return nil
+	  end
+	  return image_cache[name]
+   end
 
-    --------------------------------------------------------
-    -- File
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- File
+   --------------------------------------------------------
 
-	-- called on initial gui load
-    local path = GetThumbnailPath(name)
-	if not FileExists(path) then
-	   image_cache[name] = false
-	   return nil
-    end
+   -- called on initial gui load
+   local path = GetThumbnailPath(name)
+   if not FileExists(path) then
+	  image_cache[name] = false
+	  return nil
+   end
 
-    --------------------------------------------------------
-    -- Create image
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Create image
+   --------------------------------------------------------
 
-    local img = reaper.ImGui_CreateImage(path)
-    if img then
+   local img = reaper.ImGui_CreateImage(path)
+   if img then
 
-        ----------------------------------------------------
-        -- Attach image to context.
-        --
-        -- This keeps the image valid between defer cycles.
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- Attach image to context.
+	  --
+	  -- This keeps the image valid between defer cycles.
+	  ----------------------------------------------------
 
-        if reaper.ImGui_Attach then
+	  if reaper.ImGui_Attach then
 
-            reaper.ImGui_Attach(
-                ctx,
-                img
-            )
+		 reaper.ImGui_Attach(
+			ctx,
+			img
+		 )
 
-        end
-
-
-        image_cache[name] =
-            img
+	  end
 
 
-        return img
-
-    end
-
-
-    image_cache[name] =
-        false
+	  image_cache[name] =
+		 img
 
 
-    return nil
+	  return img
+
+   end
+
+
+   image_cache[name] =
+	  false
+
+
+   return nil
 
 end
 
@@ -1412,140 +1614,140 @@ end
 ------------------------------------------------------------
 
 local function DrawThumbnail(
-    name,
-    img
-)
+	  name,
+	  img
+							)
 
-    --------------------------------------------------------
-    -- Starting position
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Starting position
+   --------------------------------------------------------
 
-    local start_x,
-          start_y =
-        reaper.ImGui_GetCursorPos(
-            ctx
-        )
-
-
-    --------------------------------------------------------
-    -- CORRECT ReaImGui API
-    --
-    -- IMPORTANT:
-    --
-    -- ImGui_Image_GetSize(img)
-    --
-    -- NOT:
-    --
-    -- ImGui_Image_GetSize(ctx, img)
-    --------------------------------------------------------
-
-    local iw,
-          ih =
-        reaper.ImGui_Image_GetSize(
-            img
-        )
+   local start_x,
+	  start_y =
+	  reaper.ImGui_GetCursorPos(
+		 ctx
+	  )
 
 
-    --------------------------------------------------------
-    -- Invalid image
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- CORRECT ReaImGui API
+   --
+   -- IMPORTANT:
+   --
+   -- ImGui_Image_GetSize(img)
+   --
+   -- NOT:
+   --
+   -- ImGui_Image_GetSize(ctx, img)
+   --------------------------------------------------------
 
-    if not iw
-       or not ih
-       or iw <= 0
-       or ih <= 0
-    then
-
-        return reaper.ImGui_Button(
-            ctx,
-            "NO PREVIEW",
-            ITEM_WIDTH,
-            ITEM_HEIGHT
-        )
-
-    end
-
-
-    --------------------------------------------------------
-    -- Calculate proportional scale
-    --------------------------------------------------------
-
-    local scale =
-        math.min(
-            ITEM_WIDTH / iw,
-            ITEM_HEIGHT / ih
-        )
+   local iw,
+	  ih =
+	  reaper.ImGui_Image_GetSize(
+		 img
+	  )
 
 
-    local draw_w =
-        iw * scale
+   --------------------------------------------------------
+   -- Invalid image
+   --------------------------------------------------------
+
+   if not iw
+	  or not ih
+	  or iw <= 0
+	  or ih <= 0
+   then
+
+	  return reaper.ImGui_Button(
+		 ctx,
+		 "NO PREVIEW",
+		 ITEM_WIDTH,
+		 ITEM_HEIGHT
+	  )
+
+   end
 
 
-    local draw_h =
-        ih * scale
+   --------------------------------------------------------
+   -- Calculate proportional scale
+   --------------------------------------------------------
+
+   local scale =
+	  math.min(
+		 ITEM_WIDTH / iw,
+		 ITEM_HEIGHT / ih
+	  )
 
 
-    --------------------------------------------------------
-    -- Center image
-    --------------------------------------------------------
-
-    local offset_x =
-        (ITEM_WIDTH - draw_w) / 2
+   local draw_w =
+	  iw * scale
 
 
-    local offset_y =
-        (ITEM_HEIGHT - draw_h) / 2
+   local draw_h =
+	  ih * scale
 
 
-    --------------------------------------------------------
-    -- Invisible clickable area
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Center image
+   --------------------------------------------------------
 
-    reaper.ImGui_InvisibleButton(
-        ctx,
-        "##thumbnail_" .. tostring(name),
-        ITEM_WIDTH,
-        ITEM_HEIGHT
-    )
+   local offset_x =
+	  (ITEM_WIDTH - draw_w) / 2
 
 
-    local clicked =
-        reaper.ImGui_IsItemClicked(
-            ctx
-        )
+   local offset_y =
+	  (ITEM_HEIGHT - draw_h) / 2
 
 
-    --------------------------------------------------------
-    -- Draw actual image
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- Invisible clickable area
+   --------------------------------------------------------
 
-    reaper.ImGui_SetCursorPos(
-        ctx,
-        start_x + offset_x,
-        start_y + offset_y
-    )
-
-
-    reaper.ImGui_Image(
-        ctx,
-        img,
-        draw_w,
-        draw_h
-    )
+   reaper.ImGui_InvisibleButton(
+	  ctx,
+	  "##thumbnail_" .. tostring(name),
+	  ITEM_WIDTH,
+	  ITEM_HEIGHT
+   )
 
 
-    --------------------------------------------------------
-    -- Restore cursor to bottom of thumbnail
-    --------------------------------------------------------
-
-    reaper.ImGui_SetCursorPos(
-        ctx,
-        start_x,
-        start_y + ITEM_HEIGHT
-    )
+   local clicked =
+	  reaper.ImGui_IsItemClicked(
+		 ctx
+	  )
 
 
-    return clicked
+   --------------------------------------------------------
+   -- Draw actual image
+   --------------------------------------------------------
+
+   reaper.ImGui_SetCursorPos(
+	  ctx,
+	  start_x + offset_x,
+	  start_y + offset_y
+   )
+
+
+   reaper.ImGui_Image(
+	  ctx,
+	  img,
+	  draw_w,
+	  draw_h
+   )
+
+
+   --------------------------------------------------------
+   -- Restore cursor to bottom of thumbnail
+   --------------------------------------------------------
+
+   reaper.ImGui_SetCursorPos(
+	  ctx,
+	  start_x,
+	  start_y + ITEM_HEIGHT
+   )
+
+
+   return clicked
 
 end
 
@@ -1556,75 +1758,75 @@ end
 
 local function PushTheme()
 
-    reaper.ImGui_PushStyleColor(
-        ctx,
-        reaper.ImGui_Col_WindowBg(),
-        0x121212FF
-    )
+   reaper.ImGui_PushStyleColor(
+	  ctx,
+	  reaper.ImGui_Col_WindowBg(),
+	  0x121212FF
+   )
 
 
-    reaper.ImGui_PushStyleColor(
-        ctx,
-        reaper.ImGui_Col_ChildBg(),
-        0x181818FF
-    )
+   reaper.ImGui_PushStyleColor(
+	  ctx,
+	  reaper.ImGui_Col_ChildBg(),
+	  0x181818FF
+   )
 
 
-    reaper.ImGui_PushStyleColor(
-        ctx,
-        reaper.ImGui_Col_Button(),
-        0x242424FF
-    )
+   reaper.ImGui_PushStyleColor(
+	  ctx,
+	  reaper.ImGui_Col_Button(),
+	  0x242424FF
+   )
 
 
-    reaper.ImGui_PushStyleColor(
-        ctx,
-        reaper.ImGui_Col_ButtonHovered(),
-        0x343434FF
-    )
+   reaper.ImGui_PushStyleColor(
+	  ctx,
+	  reaper.ImGui_Col_ButtonHovered(),
+	  0x343434FF
+   )
 
 
-    reaper.ImGui_PushStyleColor(
-        ctx,
-        reaper.ImGui_Col_ButtonActive(),
-        0x1DB954FF
-    )
+   reaper.ImGui_PushStyleColor(
+	  ctx,
+	  reaper.ImGui_Col_ButtonActive(),
+	  0x1DB954FF
+   )
 
 
-    reaper.ImGui_PushStyleColor(
-        ctx,
-        reaper.ImGui_Col_FrameBg(),
-        0x202020FF
-    )
+   reaper.ImGui_PushStyleColor(
+	  ctx,
+	  reaper.ImGui_Col_FrameBg(),
+	  0x202020FF
+   )
 
 
-    reaper.ImGui_PushStyleColor(
-        ctx,
-        reaper.ImGui_Col_Text(),
-        0xD0D0D0FF
-    )
+   reaper.ImGui_PushStyleColor(
+	  ctx,
+	  reaper.ImGui_Col_Text(),
+	  0xD0D0D0FF
+   )
 
 
-    reaper.ImGui_PushStyleVar(
-        ctx,
-        reaper.ImGui_StyleVar_WindowRounding(),
-        8
-    )
+   reaper.ImGui_PushStyleVar(
+	  ctx,
+	  reaper.ImGui_StyleVar_WindowRounding(),
+	  8
+   )
 
 
-    reaper.ImGui_PushStyleVar(
-        ctx,
-        reaper.ImGui_StyleVar_FrameRounding(),
-        6
-    )
+   reaper.ImGui_PushStyleVar(
+	  ctx,
+	  reaper.ImGui_StyleVar_FrameRounding(),
+	  6
+   )
 
 
-    reaper.ImGui_PushStyleVar(
-        ctx,
-        reaper.ImGui_StyleVar_ItemSpacing(),
-        10,
-        10
-    )
+   reaper.ImGui_PushStyleVar(
+	  ctx,
+	  reaper.ImGui_StyleVar_ItemSpacing(),
+	  10,
+	  10
+   )
 
 end
 
@@ -1635,16 +1837,16 @@ end
 
 local function PopTheme()
 
-    reaper.ImGui_PopStyleColor(
-        ctx,
-        7
-    )
+   reaper.ImGui_PopStyleColor(
+	  ctx,
+	  7
+   )
 
 
-    reaper.ImGui_PopStyleVar(
-        ctx,
-        3
-    )
+   reaper.ImGui_PopStyleVar(
+	  ctx,
+	  3
+   )
 
 end
 
@@ -1667,13 +1869,24 @@ end
 
 local function CategoryCheckbox(label, key)
    local changed, value = reaper.ImGui_Checkbox(ctx, label, plugin_category_enabled[key]["ENABLED"])
+   local force_refresh = false
 
-   if changed then
-	  plugin_category_enabled[key]["ENABLED"] = value
+   if not changed then return end
 
-	  if not scanning then
-		 RefreshPluginDatabase()
-	  end
+   if value == true and no_plugin_category_enabled() then
+	  for key, _ in pairs(type_enabled) do type_enabled[key] = false end
+	  force_refresh = true
+   end
+
+   plugin_category_enabled[key]["ENABLED"] = value
+
+   if value == false and no_plugin_type_enabled() and no_plugin_category_enabled() then
+	  type_enabled["CLAPi"] = true
+	  force_refresh = true
+   end
+
+   if force_refresh or not scanning then
+	  RefreshPluginDatabase()
    end
 end
 
@@ -1683,368 +1896,368 @@ end
 
 local function Loop()
 
-    --------------------------------------------------------
-    -- RUN SCANNER
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- RUN SCANNER
+   --------------------------------------------------------
 
-    RunScanner()
+   RunScanner()
 
 
-    --------------------------------------------------------
-    -- THEME
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- THEME
+   --------------------------------------------------------
 
-    PushTheme()
+   PushTheme()
 
 
-    --------------------------------------------------------
-    -- WINDOW SIZE
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- WINDOW SIZE
+   --------------------------------------------------------
 
-    reaper.ImGui_SetNextWindowSize(
-        ctx,
-        950,
-        650,
-        reaper.ImGui_Cond_FirstUseEver()
-    )
+   reaper.ImGui_SetNextWindowSize(
+	  ctx,
+	  950,
+	  650,
+	  reaper.ImGui_Cond_FirstUseEver()
+   )
 
 
-    --------------------------------------------------------
-    -- BEGIN WINDOW
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- BEGIN WINDOW
+   --------------------------------------------------------
 
-    local visible,
-          open =
-        reaper.ImGui_Begin(
-            ctx,
-            SCRIPT_NAME,
-            true
-        )
+   local visible,
+	  open =
+	  reaper.ImGui_Begin(
+		 ctx,
+		 SCRIPT_NAME,
+		 true
+	  )
 
 
-    if visible then
+   if visible then
 
-        ----------------------------------------------------
-        -- SEARCH
-        ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- SEARCH
+	  ----------------------------------------------------
 
-	   local width = reaper.ImGui_GetContentRegionAvail(ctx)
-	   -- reaper.ImGui_SetNextItemWidth(ctx, width - 220)
-	   reaper.ImGui_SetNextItemWidth(ctx, width)
+	  local width = reaper.ImGui_GetContentRegionAvail(ctx)
+	  -- reaper.ImGui_SetNextItemWidth(ctx, width - 220)
+	  reaper.ImGui_SetNextItemWidth(ctx, width)
 
-	   local changed
-	   changed, filter_text = reaper.ImGui_InputTextWithHint(ctx, "##search", "Search plugins...", filter_text)
+	  local changed
+	  changed, filter_text = reaper.ImGui_InputTextWithHint(ctx, "##search", "Search plugins...", filter_text)
 
-	   ----------------------------------------------------
-	   -- SCAN BUTTON
-	   ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- SCAN BUTTON
+	  ----------------------------------------------------
 
-	   -- reaper.ImGui_SameLine(ctx)
+	  -- reaper.ImGui_SameLine(ctx)
 
-	   -- if scanning then
-	   --    if reaper.ImGui_Button(ctx, "STOP SCAN", 200, 0) then
-	   -- 	  StopScan()
-	   --    end
-	   -- else
-	   --    if reaper.ImGui_Button(ctx, "GENERATE PREVIEWS", 200, 0) then
-	   -- 	  StartScan()
-	   --     end
-	   -- end
+	  -- if scanning then
+	  --    if reaper.ImGui_Button(ctx, "STOP SCAN", 200, 0) then
+	  -- 	  StopScan()
+	  --    end
+	  -- else
+	  --    if reaper.ImGui_Button(ctx, "GENERATE PREVIEWS", 200, 0) then
+	  -- 	  StartScan()
+	  --     end
+	  -- end
 
-	   ----------------------------------------------------
-	   -- PLUGIN TYPES AND CATEGORIES
-	   ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- PLUGIN TYPES AND CATEGORIES
+	  ----------------------------------------------------
 
-	   reaper.ImGui_Separator(ctx)
-	   -- reaper.ImGui_Text(ctx, "Generate thumbnails for:")
+	  reaper.ImGui_Separator(ctx)
+	  -- reaper.ImGui_Text(ctx, "Generate thumbnails for:")
 
-	   for index, value in ipairs(plugin_types_ordered) do
-		  TypeCheckbox(value, value)
-		  if index ~= #plugin_types_ordered then reaper.ImGui_SameLine(ctx) end
-	   end
+	  for index, value in ipairs(plugin_types_ordered) do
+		 TypeCheckbox(value, value)
+		 if index ~= #plugin_types_ordered then reaper.ImGui_SameLine(ctx) end
+	  end
 
-	   for index, value in ipairs(plugin_categories_ordered) do
-		  CategoryCheckbox(value, value)
-		  if index ~= #plugin_categories_ordered then reaper.ImGui_SameLine(ctx) end
-	   end
+	  for index, value in ipairs(plugin_categories_ordered) do
+		 CategoryCheckbox(value, value)
+		 if index ~= #plugin_categories_ordered then reaper.ImGui_SameLine(ctx) end
+	  end
 
-	   ----------------------------------------------------
-	   -- STATUS
-	   ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- STATUS
+	  ----------------------------------------------------
 
-	   -- reaper.ImGui_Separator(ctx)
+	  -- reaper.ImGui_Separator(ctx)
 
-	   -- if scanning then
-	   --    local percent = 0
+	  -- if scanning then
+	  --    local percent = 0
 
-	   --    if scan_total > 0 then
-	   -- 	  percent = scan_done / scan_total
-	   --    end
+	  --    if scan_total > 0 then
+	  -- 	  percent = scan_done / scan_total
+	  --    end
 
-	   --    reaper.ImGui_Text(ctx, string.format("Scanning: %d / %d", scan_done, scan_total))
-	   --    reaper.ImGui_ProgressBar(ctx, percent, -1, 20)
+	  --    reaper.ImGui_Text(ctx, string.format("Scanning: %d / %d", scan_done, scan_total))
+	  --    reaper.ImGui_ProgressBar(ctx, percent, -1, 20)
 
-	   --    if scan_index <= #plugins then
-	   -- 	  reaper.ImGui_Text(ctx, "Current: " .. tostring(plugins[scan_index]))
-	   --    end
+	  --    if scan_index <= #plugins then
+	  -- 	  reaper.ImGui_Text(ctx, "Current: " .. tostring(plugins[scan_index]))
+	  --    end
 
-	   -- else
-	   --    reaper.ImGui_Text(ctx, string.format("%d plugins available", #plugins))
-	   -- end
+	  -- else
+	  --    reaper.ImGui_Text(ctx, string.format("%d plugins available", #plugins))
+	  -- end
 
 
-	   ----------------------------------------------------
-	   -- REFRESH BUTTON
-	   ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- REFRESH BUTTON
+	  ----------------------------------------------------
 
-	   -- reaper.ImGui_Separator(ctx)
+	  -- reaper.ImGui_Separator(ctx)
 
-	   -- if reaper.ImGui_Button(ctx, "REFRESH", 120, 0) then
-	   --    RefreshPluginDatabase()
-	   --    image_cache = {}
-	   -- end
+	  -- if reaper.ImGui_Button(ctx, "REFRESH", 120, 0) then
+	  --    RefreshPluginDatabase()
+	  --    image_cache = {}
+	  -- end
 
-	   -- reaper.ImGui_SameLine(ctx)
+	  -- reaper.ImGui_SameLine(ctx)
 
-	   -- if reaper.ImGui_Button(
-	   --     ctx,
-	   --     "RELOAD IMAGES",
-	   --     150,
-	   --     0
-	   -- ) then
-	   --    image_cache = {}
-	   -- end
+	  -- if reaper.ImGui_Button(
+	  --     ctx,
+	  --     "RELOAD IMAGES",
+	  --     150,
+	  --     0
+	  -- ) then
+	  --    image_cache = {}
+	  -- end
 
-	   -- reaper.ImGui_SameLine(ctx)
-	   -- if reaper.ImGui_Button(ctx, "Remove orphan thumbnails", 220, 0) then
-	   --     RemoveOrphanThumbnails()
-	   -- end
+	  -- reaper.ImGui_SameLine(ctx)
+	  -- if reaper.ImGui_Button(ctx, "Remove orphan thumbnails", 220, 0) then
+	  --     RemoveOrphanThumbnails()
+	  -- end
 
-	   ----------------------------------------------------
-	   -- GRID
-	   ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- GRID
+	  ----------------------------------------------------
 
-	   reaper.ImGui_Separator(ctx)
+	  reaper.ImGui_Separator(ctx)
 
-	   local child_visible = reaper.ImGui_BeginChild(ctx, "PluginGrid", 0, 0)
-	   if child_visible then
+	  local child_visible = reaper.ImGui_BeginChild(ctx, "PluginGrid", 0, 0)
+	  if child_visible then
 
-		  ------------------------------------------------
-		  -- Available width
-		  ------------------------------------------------
+		 ------------------------------------------------
+		 -- Available width
+		 ------------------------------------------------
 
-		  local available = reaper.ImGui_GetContentRegionAvail(ctx)
+		 local available = reaper.ImGui_GetContentRegionAvail(ctx)
 
-		  ------------------------------------------------
-		  -- Number of columns
-		  ------------------------------------------------
-
-		  local columns = math.max(1, math.floor(available / (ITEM_WIDTH + 20)))
-
-		  ------------------------------------------------
-		  -- BEGIN TABLE
-		  ------------------------------------------------
-
-		  local table_visible = reaper.ImGui_BeginTable(ctx, "PluginTable", columns)
-		  if table_visible then
-
-			 ------------------------------------------------
-			 -- PLUGIN LOOP
-			 ------------------------------------------------
-
-                for _, name in ipairs(plugins) do
-
-				   local lower_name = name:lower()
-				   local lower_filter = filter_text:lower()
-
-				   local match = filter_text == "" or lower_name:find(lower_filter, 1, true)
-
-				   if match then
-
-					  ------------------------------------------------
-					  -- NEXT COLUMN
-					  ------------------------------------------------
-
-                        reaper.ImGui_TableNextColumn(ctx)
-
-                        ------------------------------------------------
-                        -- UNIQUE ID
-                        ------------------------------------------------
-
-                        reaper.ImGui_PushID(ctx, name)
-
-                        ------------------------------------------------
-                        -- IMAGE
-                        ------------------------------------------------
-
-                        local img = GetImage(name)
-
-						local clicked = false
-
-						if img then
-						   clicked = DrawThumbnail(name, img)
-
-						   reaper.ImGui_Spacing(ctx)
-
-						   -- -- Edit controls for existing thumbnail
-						   -- if reaper.ImGui_Button(ctx, "Replace", math.floor(ITEM_WIDTH/2) - 4, 20) then
-                           --      local retval, sel = reaper.GetUserFileNameForRead("", "Select image to replace thumbnail", "")
-                           --      if sel and sel ~= "" then
-                           --          local src = sel
-                           --          local dest = GetThumbnailPath(name)
-                           --          local ok = pcall(function()
-                           --              local fr = io.open(src, "rb")
-                           --              if fr then
-                           --                  local data = fr:read("*a")
-                           --                  fr:close()
-                           --                  local fw = io.open(dest, "wb")
-                           --                  if fw then fw:write(data) fw:close() end
-                           --              end
-                           --          end)
-                           --          if ok then
-                           --              image_cache[name] = nil
-                           --          else
-                           --              reaper.ShowMessageBox("Failed to replace thumbnail.", SCRIPT_NAME, 0)
-                           --          end
-                           --      end
-                           --  end
-
-						   -- reaper.ImGui_SameLine(ctx)
-						   -- if reaper.ImGui_Button(ctx, "Clear", math.ceil(ITEM_WIDTH/2) - 4, 20) then
-                           --      local dest = GetThumbnailPath(name)
-                           --      local ok = pcall(function()
-                           --          os.remove(dest)
-                           --      end)
-                           --      if ok then
-                           --          image_cache[name] = nil
-                           --      else
-                           --          reaper.ShowMessageBox("Failed to remove thumbnail.", SCRIPT_NAME, 0)
-                           --      end
-                           --  end
-
-                        else
-
-                            if reaper.ImGui_Button(ctx, "NO PREVIEW", ITEM_WIDTH, ITEM_HEIGHT) then
-                                clicked = true
-                            end
-
-                            reaper.ImGui_Spacing(ctx)
-
-                            -- small action buttons: Load Image and Skip
-                            if reaper.ImGui_Button(ctx, "Load Image", math.floor(ITEM_WIDTH/2) - 4, 20) then
-                                local retval, sel = reaper.GetUserFileNameForRead("", "Select image to load", "")
-                                if sel and sel ~= "" then
-                                    local src = sel
-                                    local dest = GetThumbnailPath(name)
-                                    local ok = pcall(function()
-                                        local fr = io.open(src, "rb")
-                                        if fr then
-                                            local data = fr:read("*a")
-                                            fr:close()
-                                            local fw = io.open(dest, "wb")
-                                            if fw then fw:write(data) fw:close() end
-                                        end
-                                    end)
-                                    if ok then
-                                        image_cache[name] = nil
-                                        UnmarkSkip(name)
-                                    else
-                                        reaper.ShowMessageBox("Failed to copy image.", SCRIPT_NAME, 0)
-                                    end
-                                end
-                            end
-
-                            reaper.ImGui_SameLine(ctx)
-                            -- show skipped state
-                            if skip_map[name] then
-                                -- red filled button indicating skipped
-                                reaper.ImGui_PushStyleColor(ctx, reaper.ImGui_Col_Button(), 0xAAFF5555)
-                                reaper.ImGui_PushStyleColor(ctx, reaper.ImGui_Col_ButtonActive(), 0xCCFF7777)
-                                if reaper.ImGui_Button(ctx, "Skipped", math.ceil(ITEM_WIDTH/2) - 4, 20) then
-                                    -- clicking toggles unskip
-                                    UnmarkSkip(name)
-                                end
-                                reaper.ImGui_PopStyleColor(ctx)
-                                reaper.ImGui_PopStyleColor(ctx)
-                            else
-                                if reaper.ImGui_Button(ctx, "Skip", math.ceil(ITEM_WIDTH/2) - 4, 20) then
-                                    MarkSkip(name)
-                                end
-                            end
-                        end
-
-                        ------------------------------------------------
-                        -- CLICK
-                        ------------------------------------------------
-
-                        if clicked then
-						   AddPlugin(name)
-                        end
-
-                        ------------------------------------------------
-                        -- NAME
-                        ------------------------------------------------
-
-                        reaper.ImGui_TextWrapped(ctx, CleanName(name))
-
-						------------------------------------------------
-						-- TYPE
-						------------------------------------------------
-
-						reaper.ImGui_TextDisabled(ctx, GetPluginType(name) or "")
-						reaper.ImGui_Spacing(ctx)
-
-						------------------------------------------------
-						-- POP ID
-						------------------------------------------------
-
-						reaper.ImGui_PopID(ctx)
+		 ------------------------------------------------
+		 -- Number of columns
+		 ------------------------------------------------
+
+		 local columns = math.max(1, math.floor(available / (ITEM_WIDTH + 20)))
+
+		 ------------------------------------------------
+		 -- BEGIN TABLE
+		 ------------------------------------------------
+
+		 local table_visible = reaper.ImGui_BeginTable(ctx, "PluginTable", columns)
+		 if table_visible then
+
+			------------------------------------------------
+			-- PLUGIN LOOP
+			------------------------------------------------
+
+			for _, name in ipairs(plugins) do
+
+			   local lower_name = name:lower()
+			   local lower_filter = filter_text:lower()
+
+			   local match = filter_text == "" or lower_name:find(lower_filter, 1, true)
+
+			   if match then
+
+				  ------------------------------------------------
+				  -- NEXT COLUMN
+				  ------------------------------------------------
+
+				  reaper.ImGui_TableNextColumn(ctx)
+
+				  ------------------------------------------------
+				  -- UNIQUE ID
+				  ------------------------------------------------
+
+				  reaper.ImGui_PushID(ctx, name)
+
+				  ------------------------------------------------
+				  -- IMAGE
+				  ------------------------------------------------
+
+				  local img = GetImage(name)
+
+				  local clicked = false
+
+				  if img then
+					 clicked = DrawThumbnail(name, img)
+
+					 reaper.ImGui_Spacing(ctx)
+
+					 -- -- Edit controls for existing thumbnail
+					 -- if reaper.ImGui_Button(ctx, "Replace", math.floor(ITEM_WIDTH/2) - 4, 20) then
+					 --      local retval, sel = reaper.GetUserFileNameForRead("", "Select image to replace thumbnail", "")
+					 --      if sel and sel ~= "" then
+					 --          local src = sel
+					 --          local dest = GetThumbnailPath(name)
+					 --          local ok = pcall(function()
+					 --              local fr = io.open(src, "rb")
+					 --              if fr then
+					 --                  local data = fr:read("*a")
+					 --                  fr:close()
+					 --                  local fw = io.open(dest, "wb")
+					 --                  if fw then fw:write(data) fw:close() end
+					 --              end
+					 --          end)
+					 --          if ok then
+					 --              image_cache[name] = nil
+					 --          else
+					 --              reaper.ShowMessageBox("Failed to replace thumbnail.", SCRIPT_NAME, 0)
+					 --          end
+					 --      end
+					 --  end
+
+					 -- reaper.ImGui_SameLine(ctx)
+					 -- if reaper.ImGui_Button(ctx, "Clear", math.ceil(ITEM_WIDTH/2) - 4, 20) then
+					 --      local dest = GetThumbnailPath(name)
+					 --      local ok = pcall(function()
+					 --          os.remove(dest)
+					 --      end)
+					 --      if ok then
+					 --          image_cache[name] = nil
+					 --      else
+					 --          reaper.ShowMessageBox("Failed to remove thumbnail.", SCRIPT_NAME, 0)
+					 --      end
+					 --  end
+
+				  else
+
+					 if reaper.ImGui_Button(ctx, "NO PREVIEW", ITEM_WIDTH, ITEM_HEIGHT) then
+						clicked = true
 					 end
-                end
 
-                ------------------------------------------------
-                -- IMPORTANT:
-                -- ALWAYS END TABLE
-                ------------------------------------------------
+					 reaper.ImGui_Spacing(ctx)
 
-                reaper.ImGui_EndTable(ctx)
-            end
+					 -- small action buttons: Load Image and Skip
+					 if reaper.ImGui_Button(ctx, "Load Image", math.floor(ITEM_WIDTH/2) - 4, 20) then
+						local retval, sel = reaper.GetUserFileNameForRead("", "Select image to load", "")
+						if sel and sel ~= "" then
+						   local src = sel
+						   local dest = GetThumbnailPath(name)
+						   local ok = pcall(function()
+								 local fr = io.open(src, "rb")
+								 if fr then
+									local data = fr:read("*a")
+									fr:close()
+									local fw = io.open(dest, "wb")
+									if fw then fw:write(data) fw:close() end
+								 end
+						   end)
+						   if ok then
+							  image_cache[name] = nil
+							  UnmarkSkip(name)
+						   else
+							  reaper.ShowMessageBox("Failed to copy image.", SCRIPT_NAME, 0)
+						   end
+						end
+					 end
 
-            ------------------------------------------------
-            -- END CHILD
-            ------------------------------------------------
+					 reaper.ImGui_SameLine(ctx)
+					 -- show skipped state
+					 if skip_map[name] then
+						-- red filled button indicating skipped
+						reaper.ImGui_PushStyleColor(ctx, reaper.ImGui_Col_Button(), 0xAAFF5555)
+						reaper.ImGui_PushStyleColor(ctx, reaper.ImGui_Col_ButtonActive(), 0xCCFF7777)
+						if reaper.ImGui_Button(ctx, "Skipped", math.ceil(ITEM_WIDTH/2) - 4, 20) then
+						   -- clicking toggles unskip
+						   UnmarkSkip(name)
+						end
+						reaper.ImGui_PopStyleColor(ctx)
+						reaper.ImGui_PopStyleColor(ctx)
+					 else
+						if reaper.ImGui_Button(ctx, "Skip", math.ceil(ITEM_WIDTH/2) - 4, 20) then
+						   MarkSkip(name)
+						end
+					 end
+				  end
 
-            reaper.ImGui_EndChild(ctx)
-        end
+				  ------------------------------------------------
+				  -- CLICK
+				  ------------------------------------------------
 
-        ----------------------------------------------------
-        -- END WINDOW
-        ----------------------------------------------------
+				  if clicked then
+					 AddPlugin(name)
+				  end
 
-        reaper.ImGui_End(ctx)
-    end
+				  ------------------------------------------------
+				  -- NAME
+				  ------------------------------------------------
+
+				  reaper.ImGui_TextWrapped(ctx, CleanName(name))
+
+				  ------------------------------------------------
+				  -- TYPE
+				  ------------------------------------------------
+
+				  reaper.ImGui_TextDisabled(ctx, GetPluginType(name) or "")
+				  reaper.ImGui_Spacing(ctx)
+
+				  ------------------------------------------------
+				  -- POP ID
+				  ------------------------------------------------
+
+				  reaper.ImGui_PopID(ctx)
+			   end
+			end
+
+			------------------------------------------------
+			-- IMPORTANT:
+			-- ALWAYS END TABLE
+			------------------------------------------------
+
+			reaper.ImGui_EndTable(ctx)
+		 end
+
+		 ------------------------------------------------
+		 -- END CHILD
+		 ------------------------------------------------
+
+		 reaper.ImGui_EndChild(ctx)
+	  end
+
+	  ----------------------------------------------------
+	  -- END WINDOW
+	  ----------------------------------------------------
+
+	  reaper.ImGui_End(ctx)
+   end
 
 
-    --------------------------------------------------------
-    -- POP THEME
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- POP THEME
+   --------------------------------------------------------
 
-    PopTheme()
+   PopTheme()
 
-    --------------------------------------------------------
-    -- CONTINUE
-    --------------------------------------------------------
+   --------------------------------------------------------
+   -- CONTINUE
+   --------------------------------------------------------
 
-    if open then
-	   reaper.defer(Loop)
-    else
-	   StopScan()
+   if open then
+	  reaper.defer(Loop)
+   else
+	  StopScan()
 
-	   ----------------------------------------------------
-	   -- DO NOT call ImGui_DestroyContext()
-	   ----------------------------------------------------
+	  ----------------------------------------------------
+	  -- DO NOT call ImGui_DestroyContext()
+	  ----------------------------------------------------
 
-    end
+   end
 
 end
 
