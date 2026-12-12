@@ -374,7 +374,7 @@ local function GetPluginType(name)
    local upper = name:upper()
 
    for type_name, _ in pairs(type_enabled) do
-	  if upper:match("^"..type_name..":") then return type_name end
+	  if upper:match("^"..type_name:upper()..":") then return type_name end
    end
 
    return nil
