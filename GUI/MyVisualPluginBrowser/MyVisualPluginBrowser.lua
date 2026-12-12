@@ -436,9 +436,8 @@ end
 local function LoadPlugins()
 
    local result = {}
-
    local i = 0
-
+   local is_any_plugin_category_enabled = not no_plugin_category_enabled()
 
    while true do
 
@@ -451,8 +450,8 @@ local function LoadPlugins()
 	  end
 
 	  if name and name ~= "" and
-		 IsTypeEnabled(name) and
-		 (no_plugin_category_enabled() or IsCategoryEnabled(name))
+		 (is_any_plugin_category_enabled or IsTypeEnabled(name)) and
+		 (not is_any_plugin_category_enabled or IsCategoryEnabled(name))
 	  then
 		 table.insert(result, name)
 	  end
