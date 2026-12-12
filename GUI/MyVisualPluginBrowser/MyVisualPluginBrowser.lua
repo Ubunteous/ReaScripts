@@ -91,6 +91,8 @@ local OPEN_WAIT_FRAMES = 20 -- default
 
    local type_enabled = {
 	  JS = false,
+	  LV2 = false,
+	  LV2i = false,
 	  VST2 = false,
 	  VST2i = false,
 	  VST3 = false,
@@ -100,7 +102,7 @@ local OPEN_WAIT_FRAMES = 20 -- default
 	  -- AU = false,
 	  -- DX = false,
    }
-   local plugin_types_ordered = { "JS", "VST2", "VST2i", "VST3", "VST3i", "CLAP", "CLAPi" }
+   local plugin_types_ordered = { "JS", "LV2", "LV2i", "VST", "VSTi", "VST3", "VST3i", "CLAP", "CLAPi" }
 
    local plugin_category_enabled =  {
 	  EQ = {
@@ -229,10 +231,11 @@ local function CleanName(name)
    -- Remove plugin type prefix
    --------------------------------------------------------
 
-   name = name:gsub("^VST3[i]?:%s*", "")
-   name = name:gsub("^VST[i]?:%s*", "")
-   name = name:gsub("^CLAP[i]?:%s*", "")
    name = name:gsub("^JS:%s*", "")
+   name = name:gsub("^LV2[i]?: %s*", "")
+   name = name:gsub("^VST[i]?:%s*", "")
+   name = name:gsub("^VST3[i]?:%s*", "")
+   name = name:gsub("^CLAP[i]?:%s*", "")
    -- name = name:gsub("^AU:%s*", "")
    -- name = name:gsub("^DX:%s*", "")
 
