@@ -489,7 +489,8 @@ local function GetThumbnailPath(name)
    if vendor then
 	  vendor = vendor.."/"
    else
-	  vendor = "Misc/" -- fallback when no vendor
+	  -- fallback when no vendor
+	  vendor = "Misc/"
    end
 
    return CAPTURE_DIR
@@ -498,7 +499,6 @@ local function GetThumbnailPath(name)
 	  .. CleanName(name)
 	  .. ".png"
 end
-
 
 ------------------------------------------------------------
 -- REMOVE ORPHAN THUMBNAILS
