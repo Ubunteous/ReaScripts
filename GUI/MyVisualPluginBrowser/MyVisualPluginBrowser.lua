@@ -1873,8 +1873,12 @@ local function CategoryCheckbox(label, key)
 
    if not changed then return end
 
-   if value == true and no_plugin_category_enabled() then
-	  for key, _ in pairs(type_enabled) do type_enabled[key] = false end
+   if value == true then
+	  if no_plugin_category_enabled() then
+		 for key, _ in pairs(type_enabled) do type_enabled[key] = false end
+	  else
+		 for key, _ in pairs(plugin_category_enabled) do plugin_category_enabled[key]["ENABLED"] = false end
+	  end
 	  force_refresh = true
    end
 
