@@ -107,6 +107,7 @@ local plugin_category_enabled =  {
 		 "CLAP: FilterscapeQ6 (u-he)",
 		 "CLAP: TAL-Filter-2 (TAL-Togu Audio Line)",
 		 "CLAP: Uhbik EQ (u-he)",
+		 "JS: ReEQ2 - Parametric Graphic Equalizer",
 		 "VST3: apQualizr2 (apulSoft)",
 		 "VST3: EQuilibrium (DMGAudio)",
 		 "VST3: TB Equalizer Pro (ToneBoosters)",
@@ -485,7 +486,11 @@ end
 
 local function GetThumbnailPath(name)
    local vendor = VendorName(name)
-   if vendor then vendor = vendor.."/" else vendor = "" end
+   if vendor then
+	  vendor = vendor.."/"
+   else
+	  vendor = "Misc/" -- fallback when no vendor
+   end
 
    return CAPTURE_DIR
 	  .. "/"
