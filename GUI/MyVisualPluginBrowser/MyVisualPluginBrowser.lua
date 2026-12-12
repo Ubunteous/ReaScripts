@@ -221,7 +221,7 @@ end
 ------------------------------------------------------------
 
 local function VendorName(name)
-   return string.match(name, "%((.-)%)") or ""
+   return string.match(name, "%((.-)%)")
 end
 
 local function CleanName(name)
@@ -281,10 +281,12 @@ end
 ------------------------------------------------------------
 
 local function GetThumbnailPath(name)
+   local vendor = VendorName(name)
+   if vendor then vendor = vendor.."/" end
+
    return CAPTURE_DIR
 	  .. "/"
-	  .. VendorName(name)
-	  .. "/"
+	  .. vendor
 	  .. CleanName(name)
 	  .. ".png"
 end
