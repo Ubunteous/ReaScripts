@@ -93,7 +93,7 @@ local type_enabled = {
    VST3 = false,
    VST3i = false,
    CLAP = false,
-   CLAPi = true,
+   CLAPi = false,
    -- AU = false,
    -- DX = false,
 }
@@ -296,7 +296,7 @@ local plugin_category_enabled =  {
 	  },
    },
    UHBIK = {
-	  ENABLED = false,
+	  ENABLED = true,
 	  PLUGINS = {
 		 "CLAP: Uhbik Ambience (u-he)",
 		 "CLAP: Uhbik Compressor (u-he)",
