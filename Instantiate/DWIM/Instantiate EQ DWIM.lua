@@ -14,19 +14,19 @@ local track = select_single_track()
 local eq = {
    ["Master"] = {
 	  ["Uhbik"] = "CLAP:Uhbik EQ",
-	  ["Single"] = "JS:ReEQ",
+	  ["Single"] = "JS:ReEQ2",
 	  ["Simple"] = "VST:TDR SlickEQ GE",
-	  ["Complex"] = "VST:apQualizr"
+	  ["Complex"] = "VST3:apQualizr"
    },
    ["Buss"] = {
 	  ["Uhbik"] = "CLAP:Uhbik EQ",
-	  ["Single"] = "JS:ReEQ",
+	  ["Single"] = "JS:ReEQ2",
 	  ["Simple"] = "VST:TDR Nova GE",
 	  ["Complex"] = "VST:MDynamicEQ"
    },
    ["Track"] = {
 	  ["Uhbik"] = "CLAP:Uhbik EQ",
-	  ["Single"] = "JS:ReEQ",
+	  ["Single"] = "CLAP:TAL-EQ",
 	  ["Simple"] = "VST:TDR SlickEQ M GE",
 	  ["Complex"] = "VST:Equilibrium"
    }
