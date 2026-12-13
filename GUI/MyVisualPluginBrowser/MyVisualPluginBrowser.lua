@@ -1910,39 +1910,23 @@ local function Loop()
 
    RunScanner()
 
-
    --------------------------------------------------------
    -- THEME
    --------------------------------------------------------
 
    PushTheme()
 
-
    --------------------------------------------------------
    -- WINDOW SIZE
    --------------------------------------------------------
 
-   reaper.ImGui_SetNextWindowSize(
-	  ctx,
-	  950,
-	  650,
-	  reaper.ImGui_Cond_FirstUseEver()
-   )
-
+   reaper.ImGui_SetNextWindowSize(ctx, 950, 650, reaper.ImGui_Cond_FirstUseEver())
 
    --------------------------------------------------------
    -- BEGIN WINDOW
    --------------------------------------------------------
 
-   local visible,
-	  open =
-	  reaper.ImGui_Begin(
-		 ctx,
-		 SCRIPT_NAME,
-		 true
-	  )
-
-
+   local visible, open = reaper.ImGui_Begin(ctx, SCRIPT_NAME, true)
    if visible then
 
 	  ----------------------------------------------------
