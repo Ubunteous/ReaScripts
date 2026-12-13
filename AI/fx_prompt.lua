@@ -40,6 +40,14 @@ local completions = {
    Equalizer = {
 	  "REeQ2", "Novus", "Test", "TestQ", "TestA", "TestB", "TestC", "TestD", "TestE"
    },
+   Uhbik = (function()
+		 local fx = {}
+		 for _, name in ipairs({"Ambience", "Compressor", "Delay", "EQ", "Flanger",
+								"Grainshift", "Phaser", "Runciter", "Shifter", "Tremolo"}) do
+			fx[name] = function() add_fx_to_selected_tracks("CLAP: Uhbik "..name.." (u-he)") end
+		 end
+		 return fx
+   end)()
 }
 
 -- Locate completion_prompt.lua next to this script
