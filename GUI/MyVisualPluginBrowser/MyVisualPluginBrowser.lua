@@ -211,6 +211,7 @@ local plugin_category_enabled =  {
 		 "CLAP: Uhbik Phaser (u-he)",
 		 "CLAP: Uhbik Shifter (u-he)",
 		 "CLAP: Uhbik Tremolo (u-he)",
+		 "CLAP: Zebrify (u-he)",
 		 -- "LV2: Graillon 3 (Auburn Sounds) (Mono)",
 		 "LV2: Graillon 3 (Auburn Sounds)",
 		 -- "LV2: Inner Pitch (Auburn Sounds) (Mono)",
@@ -287,7 +288,6 @@ local plugin_category_enabled =  {
    SAMPLE = {
 	  ENABLED = false,
 	  PLUGINS = {
-		 "CLAP: Zebrify (u-he)",
 		 "CLAPi: chipsynth SFC (Plogue Art et Technologie, Inc)",
 		 "CLAPi: sforzando (Plogue Art et Technologie, Inc)",
 		 "CLAPi: TAL Sampler (TAL-Togu Audio Line)",
