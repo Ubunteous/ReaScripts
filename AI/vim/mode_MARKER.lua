@@ -1,0 +1,54 @@
+local script_dir = debug.getinfo(1, "S").source:match("@?(.*[/\\])")
+local vim = dofile(script_dir .. "vim.lua")
+
+vim.run({
+	  -- -- "INSERT",
+	  -- "a = {
+	  -- 	 action = "_S&M_INS_MARKER_EDIT",
+	  -- 	 name = "SWS/S&M: Insert marker at edit cursor",
+	  -- },
+	  -- "i = {
+	  -- 	 action = 40171,
+	  -- 	 name = "Markers: Insert and/or edit marker at current position",
+	  -- },
+	  -- "m = {
+	  -- 	 action = 40256,
+	  -- 	 name = "Tempo envelope: Insert tempo/time signature change marker at edit cursor...",
+	  -- },
+	  -- "g = {
+	  -- 	 action = "_FNG_GROOVE_MARKER_START_CUR",
+	  -- 	 name = "SWS/FNG: Set groove marker start to edit cursor",
+	  -- },
+	  -- "s = {
+	  -- 	 action = 41842,
+	  -- 	 name = "Item: Add stretch marker at cursor",
+	  -- },
+	  -- "t = {
+	  -- 	 action = 42385,
+	  -- 	 name = "Item: Add/edit take marker at play position or edit cursor",
+	  -- },
+	  -- -- "",
+	  -- -- "MANAGE",
+	  -- "o = {
+	  -- 	 action = "_SWSMARKERLIST1",
+	  -- 	 name = "SWS: Open marker list",
+	  -- },
+	  -- "r = {
+	  -- 	 action = 40898,
+	  -- 	 name = "Markers: Renumber all markers in timeline order",
+	  -- },
+	  -- "d = {
+	  -- 	 action = 40420,
+	  -- 	 name = "Markers: Remove all markers from time selection",
+	  -- },
+	  -- -- "",
+	  -- -- "MOVE",
+	  -- "n = {
+	  -- 	 action = 40173,
+	  -- 	 name = "Markers: Go to next marker/project end",
+	  -- },
+	  -- "p = {
+	  -- 	 action = 40172,
+	  -- 	 name = "Markers: Go to previous marker/project start",
+	  -- },
+})

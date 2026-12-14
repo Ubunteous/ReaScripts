@@ -230,17 +230,18 @@ function M.run(actions, opts)
     local pressed
     for vk = 1, 255 do
       local down = st:byte(vk) ~= 0
-      if down and not prev[vk] and not IGNORED_VK[vk] and not pressed then
-        pressed = vk
+	  -- not prev[vk] does not play well with tap mods
+	  if down and not prev[vk] and not IGNORED_VK[vk] and not pressed then
+		 pressed = vk
       end
-      prev[vk] = down
+	  prev[vk] = down
     end
 
     -- Ignore the first ~100 ms so the trigger key's own repeat can't leak in
-    if pressed and now - t_start > 0.1 then
-      if pressed == VK_ESC or (ctrl and pressed == VK_G) then
-        cleanup()                              -- interrupt
-        return
+	if pressed and now - t_start > 0.1 then
+	   if pressed == VK_ESC or (ctrl and pressed == VK_G) then
+		  cleanup()                              -- interrupt
+		  return
       elseif pressed == 63 then -- "?" -- pressed == help_vk and shift == help_shift then
 		 paused = true                          -- stop the timeout
 	  help_visible = not help_visible
