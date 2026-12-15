@@ -37,6 +37,7 @@
 --
 -- Keys:
 --   Tab / Space / "/"  complete the selected suggestion (adds "/" for categories)
+--   Ctrl+Space         insert a literal space
 --   Up/Down, Ctrl+P/N  change the selected suggestion (previous/next)
 --   Enter              complete if incomplete, trigger the action if complete
 --   Esc                close
@@ -368,6 +369,11 @@ return function(completions, opts)
 	  return (gfx.mouse_cap & (4 | 16 | 32)) ~= 0
    end
 
+   -- Ctrl/Cmd (bit 4) or Control on macOS (bit 32) held
+   local function ctrl_held()
+	  return (gfx.mouse_cap & (4 | 32)) ~= 0
+   end
+
    local function loop()
 	  local c = gfx.getchar()
 	  if c == -1 or c == KEY_ESC then gfx.quit() return end
@@ -381,6 +387,10 @@ return function(completions, opts)
 			   local off = utf8.offset(text, -1) or #text
 			   set_text(text:sub(1, off - 1))
 			end
+		 elseif c == KEY_SPACE and ctrl_held() then
+			-- Ctrl+Space inserts a literal space
+			set_text(text .. " ")
+			if auto_run_single() then gfx.quit() return end
 		 elseif c == KEY_TAB or c == KEY_SPACE or c == KEY_SLASH then
 			-- Tab, Space and "/" all complete the selected suggestion
 			if handle_tab() and auto_run_single() then gfx.quit() return end
