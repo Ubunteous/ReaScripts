@@ -3,7 +3,7 @@ local vim = dofile(script_dir .. "vim.lua")
 
 vim.run({
 	  -- "SHOW FX",
-	  ["Shift 1"] = {
+	  ["S-1"] = {
 		 name = "SWS/S&M: Show FX chain for selected tracks, FX 1",
 		 action = "_S&M_SHOWFXCHAIN1",
 	  },
@@ -11,7 +11,7 @@ vim.run({
 		 name = "Placeholder",
 		 action = "_S&M_SHOWFXCHAIN1",
 	  },
-	  ["Shift 2"] = {
+	  ["S-2"] = {
 		 name = "SWS/S&M: Show FX chain for selected tracks, FX 2",
 		 action = "_S&M_SHOWFXCHAIN2",
 	  },
@@ -19,7 +19,7 @@ vim.run({
 		 name = "SWS/S&M: Show FX chain for selected tracks, FX 2",
 		 action = "_S&M_SHOWFXCHAIN2",
 	  },
-	  ["Shift 3"] = {
+	  ["S-3"] = {
 		 name = "SWS/S&M: Show FX chain for selected tracks, FX 3",
 		 action = "_S&M_SHOWFXCHAIN3",
 	  },
@@ -27,7 +27,7 @@ vim.run({
 		 name = "SWS/S&M: Show FX chain for selected tracks, FX 3",
 		 action = "_S&M_SHOWFXCHAIN3",
 	  },
-	  ["Shift 4"] = {
+	  ["S-4"] = {
 		 name = "SWS/S&M: Show FX chain for selected tracks, FX 4",
 		 action = "_S&M_SHOWFXCHAIN4",
 	  },
@@ -35,7 +35,7 @@ vim.run({
 		 name = "SWS/S&M: Show FX chain for selected tracks, FX 4",
 		 action = "_S&M_SHOWFXCHAIN4",
 	  },
-	  ["Shift 5"] = {
+	  ["S-5"] = {
 		 name = "SWS/S&M: Show FX chain for selected tracks, FX 5",
 		 action = "_S&M_SHOWFXCHAIN5",
 	  },
@@ -45,43 +45,43 @@ vim.run({
 	  },
 	  -- "",
 	  -- "TOGGLE FX BYPASS",
-	  ["Ctrl Shift 1"] = {
+	  ["C-S-1"] = {
 		 name = "SWS/S&M: Toggle FX 1 bypass for selected tracks",
 		 action = "_S&M_FXBYP1",
 	  },
-	  ["Ctrl &"] = {
+	  ["C-&"] = {
 		 name = "SWS/S&M: Toggle FX 1 bypass for selected tracks",
 		 action = "_S&M_FXBYP1",
 	  },
-	  ["Ctrl Shift 2"] = {
+	  ["C-S-2"] = {
 		 name = "SWS/S&M: Toggle FX 2 bypass for selected tracks",
 		 action = "_S&M_FXBYP2",
 	  },
-	  ["Ctrl é"] = {
+	  ["C-é"] = {
 		 name = "SWS/S&M: Toggle FX 2 bypass for selected tracks",
 		 action = "_S&M_FXBYP2",
 	  },
-	  ["Ctrl Shift 3"] = {
+	  ["C-S-3"] = {
 		 name = "SWS/S&M: Toggle FX 3 bypass for selected tracks",
 		 action = "_S&M_FXBYP3",
 	  },
-	  ["Ctrl \""] = {
+	  ['C-"'] = {
 		 name = "SWS/S&M: Toggle FX 3 bypass for selected tracks",
 		 action = "_S&M_FXBYP3",
 	  },
-	  ["Ctrl Shift 4"] = {
+	  ["C-S-4"] = {
 		 name = "SWS/S&M: Toggle FX 4 bypass for selected tracks",
 		 action = "_S&M_FXBYP4",
 	  },
-	  ["Ctrl '"] = {
+	  ["C-'"] = {
 		 name = "SWS/S&M: Toggle FX 4 bypass for selected tracks",
 		 action = "_S&M_FXBYP4",
 	  },
-	  ["Ctrl Shift 5"] = {
+	  ["C-S-5"] = {
 		 name = "SWS/S&M: Toggle FX 5 bypass for selected tracks",
 		 action = "_S&M_FXBYP5",
 	  },
-	  ["Ctrl ("] = {
+	  ["C-("] = {
 		 name = "SWS/S&M: Toggle FX 5 bypass for selected tracks",
 		 action = "_S&M_FXBYP5",
 	  },
@@ -123,7 +123,7 @@ vim.run({
 		 name = "SWS/S&M: Set all FX (except 1) offline for selected tracks",
 		 action = "_S&M_FXOFF_ALL_OFF_EXCPT1",
 	  },
-	  X = {
+	  ["S-x"] = {
 		 name = "Track: Set all FX online for selected tracks",
 		 action = 40536,
 	  },

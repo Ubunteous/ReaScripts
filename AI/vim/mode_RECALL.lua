@@ -2,7 +2,7 @@ local script_dir = debug.getinfo(1, "S").source:match("@?(.*[/\\])")
 local vim = dofile(script_dir .. "vim.lua")
 
 vim.run({
-	  ["Ctrl A"] = {
+	  ["C-a"] = {
 		 action = "_SWS_RESTOREVIEW",
 		 name = "SWS: Restore arrange view, slot 1",
 	  },
@@ -10,7 +10,7 @@ vim.run({
 		 action = "_SWS_SAVEVIEW",
 		 name = "SWS: Save current arrange view, slot 1",
 	  },
-	  ["Ctrl C"] = {
+	  ["C-c"] = {
 		 action = "_BR_RESTORE_CURSOR_POS_SLOT_1",
 		 name = "SWS/BR: Restore edit cursor position, slot 01",
 	  },
@@ -18,7 +18,7 @@ vim.run({
 		 action = "_BR_SAVE_CURSOR_POS_SLOT_1",
 		 name = "SWS/BR: Save edit cursor position, slot 01",
 	  },
-	  ["Ctrl F"] = {
+	  ["C-f"] = {
 		 action = "_S&M_SMART_PST_FXCHAIN",
 		 name = "SWS/S&M: Paste FX chain (depending on focus)",
 	  },
@@ -30,7 +30,7 @@ vim.run({
 		 action = "_SWS_RESTLASTSEL",
 		 name = "SWS: Restore last item selection on selected track(s)",
 	  },
-	  ["Ctrl N"] = {
+	  ["C-n"] = {
 		 action = "_SWSSNAPSHOT_GET1",
 		 name = "SWS: Recall snapshot 1",
 	  },
@@ -38,7 +38,7 @@ vim.run({
 		 action = "_SWSSNAPSHOT_SAVE1",
 		 name = "SWS: Save as snapshot 1",
 	  },
-	  ["Ctrl S"] = {
+	  ["C-s"] = {
 		 action = 41239,
 		 name = "Selection set: Load set #01",
 	  },
@@ -46,7 +46,7 @@ vim.run({
 		 action = 41229,
 		 name = "Selection set: Save set #01",
 	  },
-	  ["Ctrl R"] = {
+	  ["C-r"] = {
 		 action = "_SWS_RESTORESEL",
 		 name = "SWS: Restore saved track selection",
 	  },
@@ -54,7 +54,7 @@ vim.run({
 		 action = "_SWS_SAVESEL",
 		 name = "SWS: Save current track selection",
 	  },
-	  ["Ctrl T"] = {
+	  ["C-t"] = {
 		 action = 40444,
 		 name = "Screenset: Load track view #01",
 	  },
@@ -62,7 +62,7 @@ vim.run({
 		 action = 40464,
 		 name = "Screenset: Save track view #01",
 	  },
-	  ["Ctrl W"] = {
+	  ["C-w"] = {
 		 action = 40454,
 		 name = "Screenset: Load window set #01",
 	  },

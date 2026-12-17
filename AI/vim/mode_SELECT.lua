@@ -7,7 +7,7 @@ vim.run({
 		 name = "Search track (mpl)",
 		 action = "_RSc10597a6100715d118f922a525999ba3d07426a0",
 	  },
-	  ["Ctrl F"] = {
+	  ["C-f"] = {
 		 name = "Search Track (smandrap)",
 		 action = "_RS1f8af54498e9ba92eb8b1daa71afc6f2c3764579",
 	  },
@@ -75,7 +75,7 @@ vim.run({
 		 name = "SWS: Set time selection to selected items (skip if time selection exists)",
 		 action = "_SWS_SAFETIMESEL",
 	  },
-	  ["Ctrl X"] = {
+	  ["C-x"] = {
 		 name = "Go to start of time selection",
 		 action = 40630,
 	  },

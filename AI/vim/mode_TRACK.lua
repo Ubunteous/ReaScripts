@@ -3,7 +3,7 @@ local vim = dofile(script_dir .. "vim.lua")
 
 vim.run({
 	  -- "SELECT",
-	  ["Shift 1"] = {
+	  ["S-1"] = {
 		 action = 40939,
 		 name = "Track: Select track 01",
 	  },
@@ -11,7 +11,7 @@ vim.run({
 		 action = 40939,
 		 name = "Track: Select track 01",
 	  },
-	  ["Ctrl A"] = {
+	  ["C-a"] = {
 		 action = 40297,
 		 name = "Track: Unselect (clear selection of) all tracks",
 	  },
@@ -51,7 +51,7 @@ vim.run({
 		 action = 1042,
 		 name = "Track: Cycle folder collapsed state",
 	  },
-	  ["Shift Tab"] = {
+	  ["S-Tab"] = {
 		 action = 1042,
 		 name = "Track: Cycle folder collapsed state",
 	  },

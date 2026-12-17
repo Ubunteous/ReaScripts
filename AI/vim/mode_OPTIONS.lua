@@ -41,7 +41,7 @@ vim.run({
 	   action = 40327,
 		 name = "View: Show track group manager window",
 	  },
- ["Shift +"] = {
+ ["S-+"] = {
 	action = 40326,
 		 name = "View: Show region/marker manager window",
 	  },

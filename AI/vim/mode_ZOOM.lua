@@ -3,7 +3,7 @@ local vim = dofile(script_dir .. "vim.lua")
 
 vim.run({
 	  -- "ZOOM",
-	  ["Ctrl H"] = {
+	  ["C-h"] = {
 		 name = "View: Zoom out horizontal",
 		 action = 1011,
 	  },
@@ -27,7 +27,7 @@ vim.run({
 		 name = "View: Restore previous zoom level",
 		 action = 40869,
 	  },
-	  ["Ctrl R"] = {
+	  ["C-r"] = {
 		 name = "View: Restore next zoom level",
 		 action = 40875,
 	  },
@@ -35,13 +35,13 @@ vim.run({
 		 name = "View: Zoom in vertical",
 		 action = 40111,
 	  },
-	  ["Ctrl V"] = {
+	  ["C-v"] = {
 		 name = "View: Zoom out vertical",
 		 action = 40112,
 	  },
 	  -- "TRACK",
 	  -- "",
-	  ["Ctrl A"] = {
+	  ["C-a"] = {
 		 name = "Xenakios/SWS: Scroll track view to home",
 		 action = "_XENAKIOS_TVPAGEHOME",
 	  },
@@ -61,7 +61,7 @@ vim.run({
 		 name = "View: Toggle track zoom to minimum height",
 		 action = 40110,
 	  },
-	  ["Ctrl E"] = {
+	  ["C-e"] = {
 		 name = "Xenakios/SWS: Scroll track view to end",
 		 action = "_XENAKIOS_TVPAGEEND",
 	  },
@@ -69,7 +69,7 @@ vim.run({
 		 name = "View: Expand selected track height, minimize others",
 		 action = 40723,
 	  },
-	  ["Ctrl M"] = {
+	  ["C-m"] = {
 		 name = "View: Toggle track zoom to maximum height (limit to 100% of arrange view)",
 		 action = 40113,
 	  },
